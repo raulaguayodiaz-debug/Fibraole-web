@@ -1,0 +1,351 @@
+{
+  "tema": "normal",
+  "aviso": {
+    "activo": false,
+    "texto": ""
+  },
+  "destacadas": [
+    {
+      "id": "fm-1000-ilimitados",
+      "tag": "Pack estrella"
+    },
+    {
+      "id": "sm-80",
+      "tag": "Móvil desde"
+    },
+    {
+      "id": "sf-1gb",
+      "tag": "Fibra 1 Gbps"
+    },
+    {
+      "id": "comp-2-120",
+      "tag": "Compartida"
+    },
+    {
+      "id": "tv-total",
+      "tag": "TV completa"
+    }
+  ],
+  "tarifas": {
+    "solo-fibra": [
+      {
+        "id": "sf-mesh",
+        "categoryLabel": "Solo Fibra",
+        "name": "SUPER WIFI MESH",
+        "hirePhrase": "Amplía la señal WiFi por toda tu vivienda: pídelo hoy.",
+        "price": "5,00€",
+        "billingNote": "/mes IVA incl.",
+        "features": [
+          "Equipo WiFi Mesh para ampliar cobertura en casa",
+          "Fibra simétrica compatible de alta estabilidad",
+          "Instalación y puesta a punto guiada",
+          "Sin permanencia oculta"
+        ]
+      },
+      {
+        "id": "sf-600",
+        "categoryLabel": "Solo Fibra",
+        "name": "Fibra Hogar 600 Mb",
+        "hirePhrase": "Fibra simétrica ágil para tu hogar sin esperas: contrátala hoy.",
+        "price": "22,90€",
+        "billingNote": "/mes IVA incl.",
+        "features": [
+          "Fibra óptica simétrica 600 Mb de subida y bajada",
+          "Llamadas incluidas a fijos y móviles nacionales",
+          "Router WiFi instalado y listo para usar",
+          "Cuota transparente"
+        ]
+      },
+      {
+        "id": "sf-1gb",
+        "categoryLabel": "Solo Fibra",
+        "name": "Fibra Ultra 1 Gbps",
+        "hirePhrase": "Máxima velocidad simétrica para varios dispositivos: elígela ya.",
+        "price": "25,90€",
+        "billingNote": "/mes IVA incl.",
+        "features": [
+          "Fibra óptica simétrica 1 Gbps de subida y bajada",
+          "Llamadas incluidas a fijos y móviles nacionales",
+          "Ideal para teletrabajo, streaming y descargas rápidas",
+          "Cuota transparente"
+        ]
+      }
+    ],
+    "compartida": [
+      {
+        "id": "comp-2-120",
+        "categoryLabel": "Tarifas compartidas",
+        "name": "COMPARTIDA + 2 MOVIL 120GB",
+        "hirePhrase": "Comparte 120 GB entre dos líneas con claridad: pídela hoy.",
+        "price": "19,90€",
+        "billingNote": "/mes IVA incl.",
+        "features": [
+          "Con cobertura Orange",
+          "Datos incluidos: 120 GB compartidos 5G (2 líneas)",
+          "Llamadas ilimitadas en las líneas incluidas",
+          "Roaming UE incluido"
+        ]
+      },
+      {
+        "id": "comp-2-200",
+        "categoryLabel": "Tarifas compartidas",
+        "name": "COMPARTIDA + 2 MOVIL 200GB",
+        "hirePhrase": "200 GB compartidos para dos líneas sin límites: contrátala ya.",
+        "price": "24,90€",
+        "billingNote": "/mes IVA incl.",
+        "features": [
+          "Con cobertura Orange",
+          "Datos incluidos: 200 GB compartidos 5G (2 líneas)",
+          "Llamadas ilimitadas en las líneas incluidas",
+          "Roaming UE incluido"
+        ]
+      },
+      {
+        "id": "comp-3-300",
+        "categoryLabel": "Tarifas compartidas",
+        "name": "COMPARTIDA + 3 MOVIL 300GB",
+        "hirePhrase": "300 GB compartidos para tres líneas en casa o equipo: pídela hoy.",
+        "price": "36,90€",
+        "billingNote": "/mes IVA incl.",
+        "features": [
+          "Con cobertura Orange",
+          "Datos incluidos: 300 GB compartidos 5G (3 líneas)",
+          "Llamadas ilimitadas en las líneas incluidas",
+          "Roaming UE incluido"
+        ]
+      }
+    ],
+    "solo-movil": [
+      {
+        "id": "sm-80",
+        "categoryLabel": "Tarifa con cobertura móvil Orange",
+        "name": "Móvil Ligero 80 GB",
+        "hirePhrase": "80 GB listos para tu día a día: actívala ahora.",
+        "price": "7,90€",
+        "billingNote": "/mes IVA incl.",
+        "features": [
+          "Con cobertura Orange",
+          "Datos incluidos: 80 GB 5G",
+          "Llamadas ilimitadas a fijos y móviles nacionales",
+          "Roaming UE incluido"
+        ]
+      },
+      {
+        "id": "sm-150",
+        "categoryLabel": "Tarifa con cobertura móvil Orange",
+        "name": "Móvil Activo 150 GB",
+        "hirePhrase": "Más datos móviles para navegar sin pausas: pídela hoy.",
+        "price": "9,90€",
+        "billingNote": "/mes IVA incl.",
+        "features": [
+          "Con cobertura Orange",
+          "Datos incluidos: 150 GB 5G",
+          "Llamadas ilimitadas a fijos y móviles nacionales",
+          "Roaming UE incluido"
+        ]
+      },
+      {
+        "id": "sm-250",
+        "categoryLabel": "Tarifa con cobertura móvil Orange",
+        "name": "Móvil Amplio 250 GB",
+        "hirePhrase": "Gran capacidad móvil sin complicaciones: hazla tuya hoy.",
+        "price": "14,90€",
+        "billingNote": "/mes IVA incl.",
+        "features": [
+          "Con cobertura Orange",
+          "Datos incluidos: 250 GB 5G",
+          "Llamadas ilimitadas a fijos y móviles nacionales",
+          "Roaming UE incluido"
+        ]
+      }
+    ],
+    "movistar": [
+      {
+        "id": "mv-80",
+        "categoryLabel": "Tarifas con cobertura móvil Movistar",
+        "name": "Móvil Ligero 80 GB",
+        "hirePhrase": "80 GB listos para tu día a día: actívala ahora.",
+        "price": "7,90€",
+        "billingNote": "/mes IVA incl.",
+        "features": [
+          "Con cobertura Movistar",
+          "Datos incluidos: 80 GB 5G",
+          "Llamadas ilimitadas a fijos y móviles nacionales",
+          "Roaming UE incluido"
+        ]
+      },
+      {
+        "id": "mv-150",
+        "categoryLabel": "Tarifa con cobertura móvil Movistar",
+        "name": "Móvil Activo 150 GB",
+        "hirePhrase": "Más datos móviles para navegar sin pausas: pídela hoy.",
+        "price": "9,90€",
+        "billingNote": "/mes IVA incl.",
+        "features": [
+          "Con cobertura Movistar",
+          "Datos incluidos: 150 GB 5G",
+          "Llamadas ilimitadas a fijos y móviles nacionales",
+          "Roaming UE incluido"
+        ]
+      },
+      {
+        "id": "mv-250",
+        "categoryLabel": "Tarifa con cobertura móvil Movistar",
+        "name": "Móvil Amplio 250 GB",
+        "hirePhrase": "Gran capacidad móvil sin complicaciones: hazla tuya hoy.",
+        "price": "14,90€",
+        "billingNote": "/mes IVA incl.",
+        "features": [
+          "Con cobertura Movistar",
+          "Datos incluidos: 250 GB 5G",
+          "Llamadas ilimitadas a fijos y móviles nacionales",
+          "Roaming UE incluido"
+        ]
+      }
+    ],
+    "fibra-movil": [
+      {
+        "id": "fm-600-80",
+        "categoryLabel": "Fibra + Móvil",
+        "name": "FIBRA 600 + MOVIL 80GB",
+        "hirePhrase": "Tu pack combinado de fibra 600 y móvil 80 GB: contrátalo hoy.",
+        "price": "30,80€",
+        "billingNote": "/mes IVA incl.",
+        "features": [
+          "Con cobertura Orange",
+          "Datos incluidos: 80 GB 5G + Fibra simétrica 600 Mb",
+          "Llamadas ilimitadas a fijos y móviles nacionales",
+          "Roaming UE incluido"
+        ]
+      },
+      {
+        "id": "fm-1000-ilimitados",
+        "categoryLabel": "Fibra + Móvil",
+        "name": "FIBRA 1000 + MOVIL DATOS ILIMITADOS",
+        "hirePhrase": "Fibra 1000 y datos móviles ilimitados en un solo recibo: pídelo ya.",
+        "price": "35,80€",
+        "billingNote": "/mes IVA incl.",
+        "features": [
+          "Con cobertura Orange",
+          "Datos incluidos: Datos móviles ilimitados + Fibra simétrica 1000 Mb",
+          "Llamadas ilimitadas a fijos y móviles nacionales",
+          "Roaming UE incluido"
+        ]
+      },
+      {
+        "id": "fm-600-3-120",
+        "categoryLabel": "Fibra + Móvil",
+        "name": "FIBRA 600 + 3 MOVIL 120GB",
+        "hirePhrase": "Fibra 600 con 3 líneas móviles y 120 GB: elígelo hoy.",
+        "price": "41,80€",
+        "billingNote": "/mes IVA incl.",
+        "features": [
+          "Con cobertura Orange",
+          "Datos incluidos: 120 GB 5G en 3 líneas + Fibra simétrica 600 Mb",
+          "Llamadas ilimitadas a fijos y móviles nacionales",
+          "Roaming UE incluido"
+        ]
+      },
+      {
+        "id": "fm-1000-3-120",
+        "categoryLabel": "Fibra + Móvil",
+        "name": "FIBRA 1000 + 3 MOVIL 120GB",
+        "hirePhrase": "Máxima fibra 1000 con 3 líneas móviles y 120 GB: contrátalo hoy.",
+        "price": "44,80€",
+        "billingNote": "/mes IVA incl.",
+        "features": [
+          "Con cobertura Orange",
+          "Datos incluidos: 120 GB 5G en 3 líneas + Fibra simétrica 1000 Mb",
+          "Llamadas ilimitadas a fijos y móviles nacionales",
+          "Roaming UE incluido"
+        ]
+      }
+    ],
+    "wimax": [
+      {
+        "id": "wmx-50",
+        "categoryLabel": "WIMAX",
+        "name": "WIMAX 50",
+        "hirePhrase": "ALTA GRATIS",
+        "price": "25,90€",
+        "billingNote": "/mes IVA incl.",
+        "features": [
+          "Internet inalámbrico WiMAX de hasta 50 Mb",
+          "Alta gratis",
+          "Navegación ilimitada sin tope de gigas",
+          "Router WiFi configurado"
+        ]
+      }
+    ],
+    "tv": [
+      {
+        "id": "tv-zapi-1",
+        "categoryLabel": "TV",
+        "name": "ZAPI TV 1",
+        "hirePhrase": "Añade ZAPI TV 1 a tu hogar: pídela hoy.",
+        "price": "7,90€",
+        "billingNote": "/mes IVA incl.",
+        "features": [
+          "Plan de televisión ZAPI TV 1",
+          "IVA incluido",
+          "Consulta las condiciones generales"
+        ]
+      },
+      {
+        "id": "tv-zapi-decoder",
+        "categoryLabel": "TV",
+        "name": "ZAPI Decoder",
+        "hirePhrase": "Completa tu televisión con ZAPI Decoder: pídelo hoy.",
+        "price": "3,00€",
+        "billingNote": "/mes IVA incl.",
+        "features": [
+          "Decodificador para ZAPI TV",
+          "IVA incluido",
+          "Consulta las condiciones generales"
+        ]
+      },
+      {
+        "id": "tv-esencial",
+        "categoryLabel": "TV",
+        "name": "Olé TV Esencial",
+        "hirePhrase": "Canales y entretenimiento para toda la familia: pídela hoy.",
+        "price": "6,90€",
+        "billingNote": "/mes IVA incl.",
+        "features": [
+          "Canales generalistas, actualidad y entretenimiento en HD",
+          "Acceso multipantalla en televisor, móvil o tablet",
+          "Control de directos, pausa y últimos contenidos",
+          "Cuota clara sin permanencia con IVA incluido"
+        ]
+      },
+      {
+        "id": "tv-familiar",
+        "categoryLabel": "TV",
+        "name": "Olé TV Familiar",
+        "hirePhrase": "Cine, series, documentales e infantil en un solo plan: elígela ya.",
+        "price": "10,90€",
+        "billingNote": "/mes IVA incl.",
+        "features": [
+          "Canales de cine, series, documentales e infantil",
+          "Acceso multipantalla en televisor, móvil o tablet",
+          "Control de directos, pausa y grabaciones en la nube",
+          "Cuota clara sin permanencia con IVA incluido"
+        ]
+      },
+      {
+        "id": "tv-total",
+        "categoryLabel": "TV",
+        "name": "Olé TV Total",
+        "hirePhrase": "Todo el entretenimiento y deportes en tu pantalla: contrátala hoy.",
+        "price": "14,90€",
+        "billingNote": "/mes IVA incl.",
+        "features": [
+          "Programación completa con cine, series y deportes",
+          "Acceso multipantalla simultáneo en varios dispositivos",
+          "Control de directos, pausa y contenidos bajo demanda",
+          "Cuota clara sin permanencia con IVA incluido"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Administración FibraOlé</title>
+<style>
+body{font:16px system-ui,sans-serif;background:#f4f5f7;color:#090833;max-width:640px;margin:auto;padding:16px}
+input,select,textarea,button{font:inherit;box-sizing:border-box;width:100%;padding:10px;margin:4px 0 10px;border:1px solid #c2c6d1;border-radius:8px}
+input[type=checkbox]{width:auto}button{background:#090833;color:#fff;cursor:pointer}.sec{background:#f59e0b;color:#090833}
+details{background:#fff;border-radius:10px;padding:10px;margin-bottom:8px}summary{font-weight:700;cursor:pointer}
+</style></head><body>
+<h1>FibraOlé · Administración</h1>
+<p role="status" id="msg"></p>
+<form id="login"><label>Clave<input type="password" id="clave" required></label><button>Entrar</button></form>
+<div id="panel" hidden><div id="ed"></div>
+<button type="button" class="sec" id="guardar">Guardar cambios</button>
+<a href="/" target="_blank">Ver la web</a>
+<button type="button" onclick="location.reload()">Cerrar sesión</button></div>
+<script>
+let D, clave;
+const $ = (id) => document.getElementById(id);
+async function api(ruta, body) {
+  try {
+    const r = await fetch('https://fibraole-api-672f.raulaguayodiaz.workers.dev/api/' + ruta, { method: 'POST', headers: { 'x-clave': encodeURIComponent(clave) }, body });
+    const j = await r.json();
+    $('msg').textContent = j.error || '';
+    return r.ok;
+  } catch (e) { $('msg').textContent = 'No se pudo conectar. Revisa que Worker fibraole-api esté desplegado.'; return false; }
+}
+const ed = document.getElementById('ed');
+function el(tag, props, parent) { const e = Object.assign(document.createElement(tag), props); parent.appendChild(e); return e; }
+function campo(p, label, obj, key, tag = 'input') {
+  const l = el('label', { textContent: label }, p);
+  const i = el(tag, { value: obj[key] ?? '' }, l);
+  i.oninput = () => obj[key] = i.value;
+  return i;
+}
+function bloque(titulo, abierto) { const d = el('details', { open: abierto }, ed); el('summary', { textContent: titulo }, d); return d; }
+function boton(p, texto, fn) { el('button', { type: 'button', textContent: texto, onclick: fn }, p); }
+function pintar() {
+  const abiertos = [...ed.querySelectorAll('details')].map(d => d.open);
+  ed.innerHTML = '';
+  const a = bloque('Aspecto y aviso', true);
+  const s = el('select', {}, el('label', { textContent: 'Entorno gráfico' }, a));
+  ['normal','navidad','verano','invierno','otono','primavera'].forEach(t => s.add(new Option(t === 'otono' ? 'otoño' : t, t)));
+  s.value = D.tema; s.onchange = () => D.tema = s.value;
+  const c = el('input', { type: 'checkbox', checked: D.aviso.activo }, el('label', { textContent: 'Mostrar aviso de promoción ' }, a));
+  c.onchange = () => D.aviso.activo = c.checked;
+  campo(a, 'Texto del aviso', D.aviso, 'texto');
+
+  const todas = Object.values(D.tarifas).flat();
+  const pr = bloque('Promociones destacadas');
+  D.destacadas.forEach((x, n) => {
+    const s = el('select', {}, pr);
+    todas.forEach(p => s.add(new Option(p.name, p.id)));
+    s.value = x.id; s.onchange = () => x.id = s.value;
+    campo(pr, 'Etiqueta', x, 'tag');
+    boton(pr, 'Quitar esta promoción', () => { D.destacadas.splice(n, 1); pintar(); });
+  });
+  boton(pr, 'Añadir promoción', () => { D.destacadas.push({ id: todas[0].id, tag: 'Oferta' }); pintar(); });
+
+  Object.entries(D.tarifas).forEach(([cat, planes]) => {
+    const label = planes[0]?.categoryLabel || cat;
+    const b = bloque('Tarifas: ' + label);
+    planes.forEach((p, n) => {
+      el('hr', {}, b);
+      campo(b, 'Nombre', p, 'name');
+      campo(b, 'Precio (ej. 22,90€)', p, 'price');
+      campo(b, 'Frase de contratación', p, 'hirePhrase');
+      const t = el('textarea', { rows: 4, value: p.features.join('\n') }, el('label', { textContent: 'Ventajas (una por línea)' }, b));
+      t.oninput = () => p.features = t.value.split('\n').filter(x => x.trim());
+      boton(b, 'Eliminar ' + p.name, () => { if (planes.length > 1) { planes.splice(n, 1); pintar(); } });
+    });
+    boton(b, 'Añadir tarifa', () => { planes.push({ ...planes[planes.length - 1], id: cat + '-' + Date.now(), name: 'Nueva tarifa', features: [] }); pintar(); });
+  });
+  ed.querySelectorAll('details').forEach((d, i) => { if (i < abiertos.length) d.open = abiertos[i]; });
+}
+$('login').onsubmit = async (e) => {
+  e.preventDefault();
+  clave = $('clave').value;
+  if (!await api('entrar')) return;
+  D = await fetch('https://fibraole-api-672f.raulaguayodiaz.workers.dev/datos.json', { cache: 'no-store' }).then((r) => r.ok ? r : fetch('/datos.json')).then((r) => r.json());
+  $('login').hidden = true; $('panel').hidden = false; pintar();
+};
+$('guardar').onclick = async () => { if (await api('guardar', JSON.stringify(D))) $('msg').textContent = 'Cambios guardados. Pueden tardar un minuto en verse.'; scrollTo(0, 0); };
+</script>
+</body></html>

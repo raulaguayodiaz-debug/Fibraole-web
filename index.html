@@ -1831,6 +1831,62 @@
         ]
       };
 
+            const TEMAS = {
+        navidad: ['#b91c1c', '❄', '¡Feliz Navidad!'],
+        verano: ['#0284c7', '☀', '¡Feliz verano!'],
+        invierno: ['#1e40af', '❅', 'Ofertas de invierno'],
+        otono: ['#b45309', '🍂', 'Ofertas de otoño'],
+        primavera: ['#15803d', '🌸', 'Ofertas de primavera']
+      };
+      let PROMOS = null;
+
+      function aplicarTema(tema, aviso) {
+        const t = TEMAS[tema];
+        const texto = aviso && aviso.activo && aviso.texto ? aviso.texto : (t ? t[2] : '');
+        if (texto) {
+          const barra = document.createElement('div');
+          barra.textContent = t ? `${t[1]}  ${texto}  ${t[1]}` : texto;
+          barra.style.cssText = `background:${t ? t[0] : '#090833'};color:#fff;text-align:center;font-weight:700;padding:8px 12px;font-size:14px`;
+          document.body.prepend(barra);
+        }
+        if (!t) return;
+        document.getElementById('top').style.borderBottom = `4px solid ${t[0]}`;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        for (let i = 0; i < 18; i++) {
+          const c = document.createElement('span');
+          c.textContent = t[1];
+          c.setAttribute('aria-hidden', 'true');
+          c.style.cssText = `position:fixed;top:-30px;left:${Math.random() * 98}%;color:${t[0]};pointer-events:none;z-index:60;opacity:.6`;
+          document.body.appendChild(c);
+          c.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(110vh) rotate(360deg)' }],
+            { duration: 8000 + Math.random() * 8000, delay: Math.random() * 6000, iterations: Infinity });
+        }
+      }
+
+      async function cargarDatos() {
+        try {
+          let r = await fetch('https://fibraole-api-672f.raulaguayodiaz.workers.dev/datos.json', { cache: 'no-store' }).catch(() => null);
+          if (!r || !r.ok) r = await fetch('datos.json', { cache: 'no-store' });
+          if (!r.ok) return;
+          const d = await r.json();
+          Object.assign(RATES_DATA, d.tarifas);
+          PROMOS = d.destacadas;
+          const select = document.getElementById('leadPlanSelect');
+          select.querySelectorAll('optgroup').forEach((g) => g.remove());
+          Object.values(d.tarifas).forEach((planes) => {
+            if (!planes.length) return;
+            const g = document.createElement('optgroup');
+            g.label = planes[0].categoryLabel;
+            planes.forEach((p) => {
+              const nota = p.billingNote || '/mes IVA incl.';
+              g.appendChild(new Option(`${p.name} — ${p.price}${nota}`, `${p.name} (${p.price}${nota})`));
+            });
+            select.appendChild(g);
+          });
+          aplicarTema(d.tema, d.aviso);
+        } catch (e) { /* sin datos.json se muestran las tarifas originales */ }
+      }
+
       const INFO_PANELS_DATA = {
         'mapa-despliegue': {
           tag: 'Cobertura · Despliegue',
@@ -2109,7 +2165,7 @@
           { id: 'tv-total', tag: 'TV completa' }
         ];
         const all = Object.values(RATES_DATA).flat();
-        const slides = FEATURED
+        const slides = (PROMOS || FEATURED)
           .map((f) => ({ plan: all.find((p) => p.id === f.id), tag: f.tag }))
           .filter((x) => x.plan);
         if (!slides.length) { banner.classList.add('hidden'); return; }
@@ -2580,7 +2636,8 @@
         }
       }
 
-      document.addEventListener('DOMContentLoaded', () => {
+      document.addEventListener('DOMContentLoaded', async () => {
+        await cargarDatos();
         try {
           renderRates(activeCategory);
           renderPromoBanner();
