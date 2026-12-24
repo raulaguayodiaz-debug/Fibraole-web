@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <title>Administración FibraOlé</title>
 <style>
-:root{--n:#090833;--a:#f59e0b;--f:#eef0f5;--l:#d8dbe2}
+:root{--n:#090833;--a:#f59e0b;--f:#f7f7f9;--l:#e3e5ea;--g:#5b6075}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;font:16px/1.4 system-ui,sans-serif;background:var(--f);color:var(--n)}
 input,select,textarea,button{font:inherit;color:inherit}
@@ -16,7 +16,7 @@ h1{margin:0;font-size:28px}h1 b,header b{color:var(--a)}h2{margin:0 0 14px;font-
 header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--n);color:#fff;padding:12px 16px;font-weight:800}
 header a{color:#fff;font-size:14px;margin-left:auto}
 main{max-width:640px;margin:auto;padding:18px 16px 170px}
-.caja{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+.caja{background:#fff;border:1px solid var(--l);border-radius:12px;padding:16px;margin-bottom:12px}
 summary{cursor:pointer;font-weight:800;display:flex;justify-content:space-between;gap:8px}details[open] summary{margin-bottom:14px}
 .temas{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .temas button{height:92px;color:#fff;font-size:17px;border:4px solid transparent}
@@ -24,10 +24,17 @@ summary{cursor:pointer;font-weight:800;display:flex;justify-content:space-betwee
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px}.chips button{white-space:nowrap}
 .chips [aria-pressed=true]{background:var(--n);color:#fff}
 #barra{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--l);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:8px}
 nav button{font-size:12px;padding:6px 0}nav span{display:block;font-size:22px}
 nav [aria-current=true]{background:var(--n);color:#fff}
 #msg,#msg2{margin:0;text-align:center;font-size:14px}#msg2:not(:empty){padding-bottom:6px}
+button{min-height:48px}main>button.ancho{border:1px dashed #b7bcc8}label{font-size:13px;font-weight:600;color:var(--g)}label input,label select,label textarea{font-size:16px;font-weight:400;color:var(--n)}
+.fila{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:#fff;border:1px solid var(--l);margin-bottom:8px;font-weight:400}
+.fila small{color:var(--g)}
+nav svg{display:block;margin:0 auto 2px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:900px){header{margin-left:220px}main{padding-left:236px;max-width:896px}#barra{left:220px}
+nav{position:fixed;top:0;bottom:0;left:0;width:220px;margin:0;padding:72px 12px;display:flex;flex-direction:column;background:var(--n);color:#fff;z-index:3}
+nav button{display:flex;align-items:center;gap:12px;font-size:15px;padding:0 14px;background:transparent}nav svg{margin:0}nav [aria-current=true]{background:var(--a);color:var(--n)}}
 </style></head><body>
 <div id="login"><h1>Fibra<b>Olé</b></h1><p>Panel de administración</p>
 <form id="entrar"><label>Clave<input type="password" id="clave" required autocomplete="current-password"></label><button class="prim ancho">Entrar</button></form><p id="msg" role="status"></p></div>
@@ -40,8 +47,8 @@ nav [aria-current=true]{background:var(--n);color:#fff}
 const API = 'https://fibraole-api-672f.raulaguayodiaz.workers.dev';
 const $ = (id) => document.getElementById(id);
 const TEMAS = [['normal','Normal','#090833','◼'],['navidad','Navidad','#b91c1c','❄'],['verano','Verano','#0284c7','☀'],['invierno','Invierno','#1e40af','❅'],['otono','Otoño','#b45309','🍂'],['primavera','Primavera','#15803d','🌸']];
-const MENUS = [['aspecto','🎨','Aspecto'],['aviso','📣','Aviso'],['promos','⭐','Promos'],['tarifas','💶','Tarifas']];
-let D, clave, seccion = 'aspecto', cat, sucio = false;
+const MENUS = [['inicio','M3 11l9-8 9 8v10h-6v-6H9v6H3z','Inicio'],['aspecto','M12 3a9 9 0 100 18c2 0 1-3 3-3h3a3 3 0 003-3c0-7-4-12-9-12zM7 11h.01M11 7h.01M16 8h.01','Aspecto'],['aviso','M3 10v4h4l9 5V5l-9 5zM19 9v6','Aviso'],['promos','M12 3l3 6 6 1-4.5 4.5 1 6.5-5.500-3-5.500 3 1-6.500L3 10l6-1z','Promos'],['tarifas','M4 6h16v12H4zM4 10h16M8 14h4','Tarifas']];
+let D, clave, seccion = 'inicio', cat, sucio = false;
 
 function el(tag, props, padre) { const e = Object.assign(document.createElement(tag), props); padre.appendChild(e); return e; }
 function cambio() { sucio = true; $('msg2').textContent = 'Tienes cambios sin guardar'; }
@@ -57,6 +64,16 @@ function borrar(p, texto, fn) {
 }
 
 const VISTAS = {
+  inicio(v) {
+    const n = Object.values(D.tarifas).flat().length;
+    [['aspecto', 'Entorno gráfico', TEMAS.find((t) => t[0] === D.tema)?.[1] || 'Normal'],
+     ['aviso', 'Aviso en la web', D.aviso.activo ? 'Visible' : 'Oculto'],
+     ['promos', 'Promociones destacadas', D.destacadas.length],
+     ['tarifas', 'Tarifas publicadas', n]].forEach(([id, texto, valor]) => {
+      const b = boton(v, '', 'fila', () => { seccion = id; pintar(); });
+      el('small', { textContent: texto }, b); el('b', { textContent: valor }, b);
+    });
+  },
   aspecto(v) {
     const g = el('div', { className: 'temas' }, v);
     TEMAS.forEach(([id, nombre, color, icono]) => {
@@ -113,7 +130,7 @@ function pintar() {
   $('menu').innerHTML = '';
   MENUS.forEach(([id, icono, nombre]) => {
     const b = boton($('menu'), '', '', () => { seccion = id; pintar(); scrollTo(0, 0); });
-    el('span', { textContent: icono }, b); b.append(nombre);
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icono}"/></svg>`; b.append(nombre);
     b.setAttribute('aria-current', id === seccion);
   });
 }
