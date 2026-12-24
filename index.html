@@ -1,0 +1,2721 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FibraOlé — Fibra Simétrica, Móvil 5G, WIMAX y TV sin Ataduras</title>
+
+  <!-- SEO básico, Canonical, Open Graph y Twitter Cards -->
+  <meta name="description" content="Fibra simétrica hasta 1 Gbps, móvil 5G, WIMAX y TV con IVA incluido. Atención presencial en Alcalá la Real, Castillo de Locubín, Almedinilla y Fuensanta de Martos." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://fibraole.com/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="FibraOlé" />
+  <meta property="og:url" content="https://fibraole.com/" />
+  <meta property="og:title" content="FibraOlé — Fibra Simétrica, Móvil 5G, WIMAX y TV" />
+  <meta property="og:description" content="Conexión rápida y clara con IVA incluido, cobertura móvil y atención cercana en tus tiendas." />
+  <meta property="og:image" content="https://fibraole.com/assets/og-fibraole-v2.jpg" />
+  <meta property="og:image:secure_url" content="https://fibraole.com/assets/og-fibraole-v2.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <!-- Versión de caché og:image actualizada (og-fibraole-v2.jpg) para forzar refresco en Meta/WhatsApp -->
+  <meta property="og:image:alt" content="Logotipo y teléfonos de FibraOlé centrados (1200x630, v2)" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FibraOlé — Fibra Simétrica, Móvil 5G, WIMAX y TV" />
+  <meta name="twitter:description" content="Conexión rápida y clara con IVA incluido, cobertura móvil y atención cercana en tus tiendas." />
+  <meta name="twitter:image" content="https://fibraole.com/assets/og-fibraole-v2.jpg" />
+  <meta name="twitter:image:alt" content="Logotipo y teléfonos de FibraOlé centrados (1200x630, v2)" />
+
+  <!-- Dependencias externas declaradas: Google Fonts (Inter), Tailwind CSS CDN y Web3Forms API -->
+  <!-- Fuente Inter para tipografía editorial clara y legible -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS vía CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Configuración de paleta neutra en gris muy claro (#F4F5F7), azul marino (#090833) y ámbar-naranja (#F59E0B)
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            oliva: {
+              50: '#f4f5f7',
+              100: '#ebedf0',
+              200: '#d8dbe2',
+              300: '#b7bcc8',
+              400: '#7b8096',
+              500: '#494d6b',
+              600: '#252850',
+              700: '#131440',
+              800: '#0d0d38',
+              900: '#090833',
+            },
+            esmeralda: {
+              50: '#f4f5f7',
+              100: '#ebedf0',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#e68a00',
+              700: '#c47100',
+            },
+            piedra: {
+              50: '#f4f5f7',
+              100: '#ebedf0',
+              200: '#dcdfe6',
+              300: '#c2c6d1',
+            }
+          },
+          boxShadow: {
+            'editorial': '0 14px 36px -14px rgba(9, 8, 51, 0.11)',
+            'elevated': '0 24px 50px -14px rgba(9, 8, 51, 0.18)',
+            'glow': '0 10px 28px -8px rgba(230, 138, 0, 0.34)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base neutra en #F4F5F7 y texto principal en #090833 */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f4f5f7;
+      color: #090833;
+      overflow-x: hidden;
+    }
+
+    .med-pattern,
+    .hero-bg-pattern {
+      background-color: #f4f5f7;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.92) 0%, transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(9, 8, 51, 0.03) 0%, transparent 45%),
+        radial-gradient(rgba(9, 8, 51, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+
+    /* Logotipo tipográfico fibraolé con 'fibra' en azul marino y sonrisa ámbar-naranja bajo 'olé' */
+    .brand-logo-mark {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .brand-logo-wordmark {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      color: #090833;
+    }
+
+    .brand-logo-smile {
+      display: block;
+      margin-top: 2px;
+      margin-left: 44%;
+      color: #f59e0b;
+    }
+
+    /* Bloque de contacto inferior persistente en #050507 */
+    .persistent-contact-footer {
+      background-color: #050507;
+      color: #ffffff;
+    }
+
+    .persistent-contact-wordmark {
+      color: #ffffff;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 1;
+    }
+
+    /* Vista de comparador de tarifas: oculta todo lo que está por encima del comparador */
+    body.tariffs-only-view #infoPanelSection,
+    body.tariffs-only-view #inicio {
+      display: none !important;
+    }
+
+    #tariffsFloatingMenuBtn {
+      display: none !important;
+    }
+
+    body.tariffs-only-view #tarifas {
+      padding-top: 2.25rem !important;
+    }
+
+
+
+    #tarifas, #ventajas, #faq, #infoPanelSection { scroll-margin-top: 5.5rem; }
+
+    /* Banner rotativo de tarifas destacadas */
+    .promo-stack { display: grid; }
+    .promo-slide {
+      grid-area: 1 / 1;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(14px);
+      transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s;
+    }
+    .promo-slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes panelReveal {
+      from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-float-soft {
+      animation: floatSoft 5s ease-in-out infinite;
+    }
+
+    .animate-panel-reveal {
+      animation: panelReveal 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .animate-card-enter {
+      animation: cardEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Acordeón FAQ con grid-template-rows */
+    .accordion-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .accordion-item.is-open .accordion-collapse {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .accordion-chevron {
+      transition: transform 0.24s ease;
+    }
+
+    .accordion-item.is-open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Backdrop y cajón de navegación móvil */
+    #mobileDrawerBackdrop {
+      z-index: 9998 !important;
+      position: fixed !important;
+      inset: 0 !important;
+      background-color: rgba(9, 8, 51, 0.56);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none !important;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    #mobileDrawerBackdrop.is-open {
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+    }
+
+    #mobileDrawer {
+      z-index: 9999 !important;
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background-color: #f4f5f7;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none !important;
+      transform: translateY(-10px);
+      transition: opacity 0.24s ease, transform 0.24s ease, visibility 0.24s ease;
+    }
+
+    #mobileDrawer.is-open {
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+      transform: translateY(0) !important;
+    }
+
+
+    /* Efectos dinámicos sutiles y coherentes con el diseño de FibraOlé */
+    @keyframes livePulseDot {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.45);
+        opacity: 0.45;
+      }
+    }
+
+    .live-status-dot {
+      animation: livePulseDot 2.1s ease-in-out infinite;
+    }
+
+    .plan-card-lift {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease;
+    }
+
+    .plan-card-lift:hover {
+      transform: translateY(-4px);
+    }
+
+
+    /* Adorno navideño sutil y discreto */
+    @keyframes xmasTwinkle {
+      0%, 100% {
+        opacity: 0.55;
+        transform: scale(0.92);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.12);
+      }
+    }
+
+    .xmas-bulb {
+      animation: xmasTwinkle 2.4s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .xmas-bulb-delay-1 {
+      animation-delay: 0.4s;
+    }
+
+    .xmas-bulb-delay-2 {
+      animation-delay: 0.8s;
+    }
+
+    .xmas-bulb-delay-3 {
+      animation-delay: 1.2s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .xmas-bulb {
+        animation: none !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .live-status-dot {
+        animation: none !important;
+      }
+      .plan-card-lift {
+        transition: none !important;
+      }
+      .plan-card-lift:hover {
+        transform: none !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-soft,
+      .animate-panel-reveal,
+      .animate-card-enter {
+        animation: none !important;
+      }
+      .accordion-collapse,
+      .accordion-chevron {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#f4f5f7] text-[#090833] antialiased selection:bg-oliva-200 selection:text-oliva-900">
+
+  <!-- ===================================================================== -->
+  <!-- 1. CABECERA PRINCIPAL CON BOTÓN HAMBURGUESA, MENÚS Y BOTÓN LLAMADA    -->
+  <!-- ===================================================================== -->
+  <header id="top" class="sticky top-0 z-50 w-full bg-[#f4f5f7]/95 backdrop-blur-md border-b border-piedra-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-2 h-16 sm:h-20">
+
+        <!-- Izquierda: Botón menú desplegable + logotipo fibraolé -->
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <button
+            id="mobileMenuBtn"
+            data-mobile-menu-toggle
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+            aria-label="Abrir o cerrar menú de navegación"
+            class="lg:hidden relative inline-flex items-center justify-center w-11 h-11 rounded-xl bg-white hover:bg-oliva-50 active:bg-oliva-100 text-oliva-900 border border-piedra-200 shadow-2xs transition-all cursor-pointer shrink-0 focus:outline-none focus:ring-2 focus:ring-oliva-900"
+          >
+            <svg id="menuIconOpen" class="w-6 h-6 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menuIconClose" class="w-6 h-6 hidden pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+
+          <a href="#inicio" class="flex items-center gap-2.5 group rounded-xl focus:outline-none focus:ring-2 focus:ring-esmeralda-500 min-w-0">
+            <span class="brand-logo-mark px-2.5 py-1 rounded-xl bg-white/90 group-hover:bg-white transition-colors shrink-0">
+              <span class="brand-logo-wordmark text-xl sm:text-2xl">fibraolé</span>
+              <svg class="brand-logo-smile w-6 sm:w-7 h-2.5" viewBox="0 0 44 12" fill="none" aria-hidden="true">
+                <path d="M3 2.5C12.5 9.5 31.5 9.5 41 2.5" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" />
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <!-- Centro: Menú de escritorio -->
+        <nav id="desktopNav" class="hidden lg:flex items-center gap-1 text-sm font-semibold text-slate-700" aria-label="Navegación principal">
+          <div class="relative nav-dropdown">
+            <button
+              type="button"
+              data-dropdown-toggle="menu-tarifas"
+              aria-expanded="false"
+              aria-controls="menu-tarifas"
+              class="dropdown-trigger inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl hover:bg-piedra-100 hover:text-oliva-900 transition-colors cursor-pointer"
+            >
+              <span>Tarifas</span>
+              <svg class="w-4 h-4 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div id="menu-tarifas" class="dropdown-panel animate-panel-reveal hidden absolute left-0 mt-2 w-80 rounded-2xl bg-white border border-piedra-200 shadow-elevated p-2.5 z-50">
+              <a href="#tarifas" data-tab-jump="solo-fibra" data-cat="solo-fibra" class="menu-action-link flex items-start gap-3 p-3 rounded-xl hover:bg-oliva-50 transition-colors">
+                <span class="mt-0.5 w-8 h-8 rounded-lg bg-oliva-100 text-oliva-900 flex items-center justify-center shrink-0 font-bold text-xs">SF</span>
+                <div>
+                  <div class="font-bold text-oliva-900 text-sm">Solo Fibra</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Conexión simétrica de 600 Mb y 1 Gbps + WiFi Mesh</div>
+                </div>
+              </a>
+              <div class="submenu-group">
+                <button type="button" data-submenu-toggle aria-expanded="false" class="w-full flex items-start gap-3 p-3 rounded-xl hover:bg-oliva-50 transition-colors text-left cursor-pointer">
+                  <span class="mt-0.5 w-8 h-8 rounded-lg bg-esmeralda-100 text-esmeralda-700 flex items-center justify-center shrink-0 font-bold text-xs">MÓV</span>
+                  <div class="flex-1">
+                    <div class="font-bold text-oliva-900 text-sm">Tarifas móviles</div>
+                    <div class="text-xs text-slate-500 mt-0.5">Elige: compartidas, Orange o Movistar</div>
+                  </div>
+                  <span class="mt-1 text-oliva-900"><svg class="w-4 h-4 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></span>
+                </button>
+                <div data-submenu-panel class="hidden ml-4 pl-3 border-l-2 border-piedra-200 space-y-0.5 py-1">
+                  <a href="#tarifas" data-tab-jump="compartida" data-cat="compartida" class="menu-action-link flex items-start gap-3 p-2.5 rounded-lg hover:bg-white transition-colors">
+                    <span class="mt-0.5 w-7 h-7 rounded-md bg-oliva-100 text-oliva-900 flex items-center justify-center shrink-0 font-bold text-[10px]">COM</span>
+                    <div>
+                      <div class="font-bold text-oliva-900 text-sm">Tarifas compartidas</div>
+                      <div class="text-xs text-slate-500 mt-0.5">Bolsa de datos compartida para varias líneas</div>
+                    </div>
+                  </a>
+                  <a href="#tarifas" data-tab-jump="solo-movil" data-cat="solo-movil" class="menu-action-link flex items-start gap-3 p-2.5 rounded-lg hover:bg-white transition-colors">
+                    <span class="mt-0.5 w-7 h-7 rounded-md bg-oliva-100 text-oliva-900 flex items-center justify-center shrink-0 font-bold text-[10px]">ORG</span>
+                    <div>
+                      <div class="font-bold text-oliva-900 text-sm">Tarifa con cobertura móvil Orange</div>
+                      <div class="text-xs text-slate-500 mt-0.5">Líneas 5G con cobertura Orange y llamadas ilimitadas</div>
+                    </div>
+                  </a>
+                  <a href="#tarifas" data-tab-jump="movistar" data-cat="movistar" class="menu-action-link flex items-start gap-3 p-2.5 rounded-lg hover:bg-white transition-colors">
+                    <span class="mt-0.5 w-7 h-7 rounded-md bg-oliva-100 text-oliva-900 flex items-center justify-center shrink-0 font-bold text-[10px]">MOV</span>
+                    <div>
+                      <div class="font-bold text-oliva-900 text-sm">Tarifas con cobertura móvil Movistar</div>
+                      <div class="text-xs text-slate-500 mt-0.5">Líneas 5G con cobertura Movistar y llamadas ilimitadas</div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+              <a href="#tarifas" data-tab-jump="fibra-movil" data-cat="fibra-movil" class="menu-action-link flex items-start gap-3 p-3 rounded-xl hover:bg-oliva-50 transition-colors">
+                <span class="mt-0.5 w-8 h-8 rounded-lg bg-esmeralda-100 text-esmeralda-700 flex items-center justify-center shrink-0 font-bold text-xs">F+M</span>
+                <div>
+                  <div class="font-bold text-oliva-900 text-sm">Fibra + Móvil</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Packs combinados con fibra simétrica y cobertura Orange</div>
+                </div>
+              </a>
+              <a href="#tarifas" data-tab-jump="wimax" data-cat="wimax" class="menu-action-link flex items-start gap-3 p-3 rounded-xl hover:bg-oliva-50 transition-colors">
+                <span class="mt-0.5 w-8 h-8 rounded-lg bg-oliva-100 text-oliva-900 flex items-center justify-center shrink-0 font-bold text-xs">WMX</span>
+                <div>
+                  <div class="font-bold text-oliva-900 text-sm">WIMAX</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Internet inalámbrico estable sin tope de gigas</div>
+                </div>
+              </a>
+              <a href="#tarifas" data-tab-jump="tv" data-cat="tv" class="menu-action-link flex items-start gap-3 p-3 rounded-xl hover:bg-oliva-50 transition-colors">
+                <span class="mt-0.5 w-8 h-8 rounded-lg bg-esmeralda-100 text-esmeralda-700 flex items-center justify-center shrink-0 font-bold text-xs">TV</span>
+                <div>
+                  <div class="font-bold text-oliva-900 text-sm">TV</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Canales, cine, series y deportes en multipantalla</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <div class="relative nav-dropdown">
+            <button
+              type="button"
+              data-dropdown-toggle="menu-cobertura"
+              aria-expanded="false"
+              aria-controls="menu-cobertura"
+              class="dropdown-trigger inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl hover:bg-piedra-100 hover:text-oliva-900 transition-colors cursor-pointer"
+            >
+              <span>Cobertura</span>
+              <svg class="w-4 h-4 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div id="menu-cobertura" class="dropdown-panel animate-panel-reveal hidden absolute left-0 mt-2 w-80 rounded-2xl bg-white border border-piedra-200 shadow-elevated p-2.5 z-50">
+              <button type="button" data-open-info="mapa-despliegue" class="w-full text-left flex items-start gap-3 p-3 rounded-xl hover:bg-oliva-50 transition-colors cursor-pointer">
+                <span class="mt-0.5 w-8 h-8 rounded-lg bg-oliva-100 text-oliva-900 flex items-center justify-center shrink-0 font-bold text-xs">MAP</span>
+                <div>
+                  <div class="font-bold text-oliva-900 text-sm">Mapa de despliegue</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Zonas activas, revisión de portal y ampliaciones</div>
+                </div>
+              </button>
+              <button type="button" data-open-info="fibra-rural-urbana" class="w-full text-left flex items-start gap-3 p-3 rounded-xl hover:bg-oliva-50 transition-colors cursor-pointer">
+                <span class="mt-0.5 w-8 h-8 rounded-lg bg-oliva-100 text-oliva-900 flex items-center justify-center shrink-0 font-bold text-xs">FTTH</span>
+                <div>
+                  <div class="font-bold text-oliva-900 text-sm">Fibra simétrica rural y urbana</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Conexión estable tanto en ciudades como en municipios</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="relative nav-dropdown">
+            <button
+              type="button"
+              data-dropdown-toggle="menu-ayuda"
+              aria-expanded="false"
+              aria-controls="menu-ayuda"
+              class="dropdown-trigger inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl hover:bg-piedra-100 hover:text-oliva-900 transition-colors cursor-pointer"
+            >
+              <span>Servicios / Ayuda</span>
+              <svg class="w-4 h-4 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div id="menu-ayuda" class="dropdown-panel animate-panel-reveal hidden absolute left-0 mt-2 w-80 rounded-2xl bg-white border border-piedra-200 shadow-elevated p-2.5 z-50">
+              <button type="button" data-open-info="config-wifi" class="w-full text-left flex items-start gap-3 p-3 rounded-xl hover:bg-oliva-50 transition-colors cursor-pointer">
+                <span class="mt-0.5 w-8 h-8 rounded-lg bg-oliva-100 text-oliva-900 flex items-center justify-center shrink-0 font-bold text-xs">WiFi</span>
+                <div>
+                  <div class="font-bold text-oliva-900 text-sm">Configuración WiFi</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Optimiza tu router y señal en casa o negocio</div>
+                </div>
+              </button>
+              <button type="button" data-open-info="portabilidad" class="w-full text-left flex items-start gap-3 p-3 rounded-xl hover:bg-oliva-50 transition-colors cursor-pointer">
+                <span class="mt-0.5 w-8 h-8 rounded-lg bg-esmeralda-100 text-esmeralda-700 flex items-center justify-center shrink-0 font-bold text-xs">PORT</span>
+                <div>
+                  <div class="font-bold text-oliva-900 text-sm">Portabilidad</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Conserva tu número actual sin complicaciones</div>
+                </div>
+              </button>
+              <a href="#ventajas" class="menu-action-link flex items-start gap-3 p-3 rounded-xl hover:bg-oliva-50 transition-colors">
+                <span class="mt-0.5 w-8 h-8 rounded-lg bg-oliva-100 text-oliva-900 flex items-center justify-center shrink-0 font-bold text-xs">VNT</span>
+                <div>
+                  <div class="font-bold text-oliva-900 text-sm">Ventajas FibraOlé</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Por qué elegirnos y cómo trabajamos</div>
+                </div>
+              </a>
+              <a href="#faq" class="menu-action-link flex items-start gap-3 p-3 rounded-xl hover:bg-oliva-50 transition-colors">
+                <span class="mt-0.5 w-8 h-8 rounded-lg bg-piedra-100 text-oliva-900 flex items-center justify-center shrink-0 font-bold text-xs">FAQ</span>
+                <div>
+                  <div class="font-bold text-oliva-900 text-sm">Preguntas frecuentes</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Respuestas rápidas sobre instalación, precios y fibra</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <button type="button" data-open-modal="contacto" class="px-3.5 py-2.5 rounded-xl hover:bg-piedra-100 hover:text-oliva-900 transition-colors cursor-pointer">
+            Contacto
+          </button>
+        </nav>
+
+        <!-- Derecha: Botón 'Te llamamos' -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            data-open-modal="llamada"
+            class="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-oliva-900 hover:bg-oliva-800 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-esmeralda-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>Te llamamos</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+    <div aria-hidden="true" class="w-full overflow-hidden pointer-events-none select-none bg-transparent">
+      <svg class="w-full h-3.5 block" viewBox="0 0 1200 18" preserveAspectRatio="none" fill="none">
+        <path d="M0 2 Q 75 13, 150 2 T 300 2 T 450 2 T 600 2 T 750 2 T 900 2 T 1050 2 T 1200 2" stroke="#cbd5e1" stroke-width="1.2" />
+        <circle class="xmas-bulb" cx="75" cy="9" r="3.2" fill="#dc2626" />
+        <circle class="xmas-bulb xmas-bulb-delay-1" cx="225" cy="9" r="3.2" fill="#16a34a" />
+        <circle class="xmas-bulb xmas-bulb-delay-2" cx="375" cy="9" r="3.2" fill="#f59e0b" />
+        <circle class="xmas-bulb xmas-bulb-delay-3" cx="525" cy="9" r="3.2" fill="#dc2626" />
+        <circle class="xmas-bulb" cx="675" cy="9" r="3.2" fill="#16a34a" />
+        <circle class="xmas-bulb xmas-bulb-delay-1" cx="825" cy="9" r="3.2" fill="#f59e0b" />
+        <circle class="xmas-bulb xmas-bulb-delay-2" cx="975" cy="9" r="3.2" fill="#dc2626" />
+        <circle class="xmas-bulb xmas-bulb-delay-3" cx="1125" cy="9" r="3.2" fill="#16a34a" />
+      </svg>
+    </div>
+  </header>
+
+  <!-- Botón flotante para abrir el menú móvil cuando la cabecera está oculta en tariffs-only-view -->
+  <button
+    id="tariffsFloatingMenuBtn"
+    data-mobile-menu-toggle
+    type="button"
+    aria-expanded="false"
+    aria-controls="mobileDrawer"
+    aria-label="Abrir o cerrar menú de navegación"
+  >
+    <svg class="w-6 h-6 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- 2. MENÚ DESPLEGABLE MÓVIL (DRAWER)                                    -->
+  <!-- ===================================================================== -->
+  <div id="mobileDrawerBackdrop" class="lg:hidden" aria-hidden="true"></div>
+  <aside id="mobileDrawer" aria-label="Menú móvil" aria-hidden="true" class="lg:hidden px-4 pt-5 pb-12 shadow-elevated">
+    <div class="max-w-2xl mx-auto space-y-3">
+      <div class="flex items-center justify-between pb-3 mb-2 border-b border-piedra-200">
+        <div class="flex items-center gap-2.5">
+          <span class="brand-logo-mark px-2.5 py-1 rounded-xl bg-white border border-piedra-200">
+            <span class="brand-logo-wordmark text-lg">fibraolé</span>
+            <svg class="brand-logo-smile w-5 h-2" viewBox="0 0 44 12" fill="none" aria-hidden="true">
+              <path d="M3 2.5C12.5 9.5 31.5 9.5 41 2.5" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" />
+            </svg>
+          </span>
+        </div>
+        <button
+          id="mobileDrawerCloseBtn"
+          type="button"
+          aria-label="Cerrar menú móvil"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white hover:bg-piedra-100 text-oliva-900 border border-piedra-200 shadow-2xs transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Inicio -->
+      <div class="rounded-2xl bg-white border border-piedra-200 overflow-hidden">
+        <a href="#inicio" class="mobile-nav-link block px-4 py-3.5 font-bold text-oliva-900 hover:bg-oliva-50">
+          Inicio
+        </a>
+      </div>
+
+      <!-- Tarifas -->
+      <div class="mobile-sec rounded-2xl bg-white border border-piedra-200 overflow-hidden">
+        <button type="button" data-mobile-sec-btn aria-expanded="true" class="w-full px-4 py-3.5 flex items-center justify-between text-left font-bold text-oliva-900 cursor-pointer">
+          <span>Tarifas</span>
+          <svg class="w-4 h-4 text-slate-500 transition-transform rotate-180 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+        </button>
+        <div class="mobile-sec-body px-3 pb-3 space-y-1 border-t border-piedra-100">
+          <a href="#tarifas" data-tab-jump="solo-fibra" data-cat="solo-fibra" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-oliva-50 hover:text-oliva-900">Solo Fibra</a>
+          <div class="submenu-group">
+            <button type="button" data-submenu-toggle aria-expanded="false" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-oliva-50 hover:text-oliva-900 cursor-pointer">
+              <span>Tarifas móviles</span><svg class="w-4 h-4 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div data-submenu-panel class="hidden ml-3 pl-2 border-l-2 border-piedra-200">
+            <a href="#tarifas" data-tab-jump="compartida" data-cat="compartida" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-oliva-50 hover:text-oliva-900">Tarifas compartidas</a>
+            <a href="#tarifas" data-tab-jump="solo-movil" data-cat="solo-movil" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-oliva-50 hover:text-oliva-900">Tarifa con cobertura móvil Orange</a>
+            <a href="#tarifas" data-tab-jump="movistar" data-cat="movistar" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-oliva-50 hover:text-oliva-900">Tarifas con cobertura móvil Movistar</a>
+            </div>
+          </div>
+          <a href="#tarifas" data-tab-jump="fibra-movil" data-cat="fibra-movil" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-oliva-50 hover:text-oliva-900">Fibra + Móvil</a>
+          <a href="#tarifas" data-tab-jump="wimax" data-cat="wimax" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-oliva-50 hover:text-oliva-900">WIMAX</a>
+          <a href="#tarifas" data-tab-jump="tv" data-cat="tv" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-oliva-50 hover:text-oliva-900">TV</a>
+        </div>
+      </div>
+
+      <!-- Cobertura -->
+      <div class="mobile-sec rounded-2xl bg-white border border-piedra-200 overflow-hidden">
+        <button type="button" data-mobile-sec-btn aria-expanded="false" class="w-full px-4 py-3.5 flex items-center justify-between text-left font-bold text-oliva-900 cursor-pointer">
+          <span>Cobertura</span>
+          <svg class="w-4 h-4 text-slate-500 transition-transform pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+        </button>
+        <div class="mobile-sec-body hidden px-3 pb-3 space-y-1 border-t border-piedra-100">
+          <button type="button" data-mobile-info="mapa-despliegue" class="mobile-info-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-oliva-50 hover:text-oliva-900 cursor-pointer">Mapa de despliegue</button>
+          <button type="button" data-mobile-info="fibra-rural-urbana" class="mobile-info-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-oliva-50 hover:text-oliva-900 cursor-pointer">Fibra simétrica rural y urbana</button>
+        </div>
+      </div>
+
+      <!-- Servicios / Ayuda -->
+      <div class="mobile-sec rounded-2xl bg-white border border-piedra-200 overflow-hidden">
+        <button type="button" data-mobile-sec-btn aria-expanded="false" class="w-full px-4 py-3.5 flex items-center justify-between text-left font-bold text-oliva-900 cursor-pointer">
+          <span>Servicios / Ayuda</span>
+          <svg class="w-4 h-4 text-slate-500 transition-transform pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+        </button>
+        <div class="mobile-sec-body hidden px-3 pb-3 space-y-1 border-t border-piedra-100">
+          <button type="button" data-mobile-info="config-wifi" class="mobile-info-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-oliva-50 hover:text-oliva-900 cursor-pointer">Configuración WiFi</button>
+          <button type="button" data-mobile-info="portabilidad" class="mobile-info-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-oliva-50 hover:text-oliva-900 cursor-pointer">Portabilidad</button>
+          <a href="#ventajas" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-oliva-50 hover:text-oliva-900">Ventajas FibraOlé</a>
+          <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-oliva-50 hover:text-oliva-900">Preguntas frecuentes</a>
+        </div>
+      </div>
+
+      <div class="pt-2 flex flex-col gap-2">
+        <button type="button" data-open-modal="llamada" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-oliva-900 hover:bg-oliva-800 text-white font-semibold text-sm shadow-2xs cursor-pointer">
+          Te llamamos gratis
+        </button>
+        <button type="button" data-open-modal="contacto" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white hover:bg-piedra-100 text-oliva-900 border border-piedra-200 font-semibold text-sm shadow-2xs cursor-pointer">
+          Contacto directo
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- 3. PANEL INFORMATIVO DESPLEGABLE (COBERTURA / SERVICIOS / AYUDA)     -->
+  <!-- ===================================================================== -->
+  <section id="infoPanelSection" aria-live="polite" class="hidden bg-[#f4f5f7] border-b border-piedra-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div class="animate-panel-reveal bg-white rounded-3xl p-6 sm:p-8 border border-piedra-200 shadow-editorial">
+        <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-piedra-200">
+          <div>
+            <span id="infoPanelTag" class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-piedra-100 text-oliva-900 border border-piedra-200">
+              Guía FibraOlé
+            </span>
+            <h2 id="infoPanelTitle" class="text-xl sm:text-3xl font-extrabold text-oliva-900 mt-2"></h2>
+          </div>
+          <button
+            type="button"
+            onclick="closeInfoPanel()"
+            aria-label="Cerrar panel informativo"
+            class="px-3.5 py-2 rounded-xl bg-piedra-100 hover:bg-piedra-200 text-oliva-900 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+          >
+            <span>Cerrar</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 items-start">
+          <div class="lg:col-span-8 space-y-4">
+            <p id="infoPanelLead" class="text-sm sm:text-base text-slate-700 leading-relaxed font-medium"></p>
+            <div id="infoPanelPoints" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1"></div>
+          </div>
+          <div class="lg:col-span-4 bg-[#f4f5f7] rounded-2xl p-5 border border-piedra-200 space-y-3">
+            <h3 class="font-bold text-oliva-900 text-sm">¿Quieres resolverlo con un asesor?</h3>
+            <p id="infoPanelCtaText" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+            <div class="flex flex-col gap-2 pt-1">
+              <button type="button" id="infoPanelActionBtn" class="w-full py-2.5 px-4 rounded-xl bg-oliva-900 hover:bg-oliva-800 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+                Hablar con un especialista
+              </button>
+              <a href="#tarifas" class="menu-action-link w-full py-2.5 px-4 rounded-xl bg-white hover:bg-piedra-100 text-oliva-900 border border-piedra-200 text-xs sm:text-sm font-semibold text-center transition-colors">
+                Ver tarifas disponibles
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- 4. VISTA PRINCIPAL (TERMINA EN SOPORTE HUMANO Y DIRECTO)            -->
+    <!-- ===================================================================== -->
+    <section id="inicio" class="relative med-pattern hero-bg-pattern bg-[#f4f5f7] pt-8 pb-12 sm:pt-12 sm:pb-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+          <div class="lg:col-span-7 space-y-6 animate-card-enter">
+            <h1 class="text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-oliva-900 leading-[1.08]">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-oliva-900 bg-white border border-piedra-200 px-3 py-1 rounded-full mb-3 align-middle shadow-2xs">
+                <span>🎄</span>
+                <span>FibraOlé en Navidad</span>
+              </span><br />
+              Tu fibra y móvil <span class="text-esmeralda-600">rápidos, claros</span> y hechos para
+              <span id="heroRotatingPhrase" class="underline decoration-esmeralda-500 decoration-4 underline-offset-4 transition-opacity duration-300">tu hogar.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+              Conecta en España con <strong class="font-semibold text-slate-800">fibra óptica simétrica hasta 1 Gbps</strong>, líneas móviles 5G con cobertura Orange, WIMAX y TV. Cuotas claras con IVA incluido y <strong class="font-semibold text-slate-800">trato cercano</strong> cuando lo necesitas.
+            </p>
+
+            <!-- Banner rotativo de tarifas destacadas -->
+            <div id="promoBanner" class="relative rounded-3xl bg-oliva-900 text-white shadow-elevated overflow-hidden" role="region" aria-roledescription="carrusel" aria-label="Tarifas destacadas">
+              <div id="promoStack" class="promo-stack"></div>
+              <div class="absolute bottom-4 left-0 right-0 flex items-center justify-center gap-4 pointer-events-none">
+                <button type="button" id="promoPrev" aria-label="Tarifa anterior" class="pointer-events-auto w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+                </button>
+                <div id="promoDots" class="pointer-events-auto flex items-center gap-2"></div>
+                <button type="button" id="promoNext" aria-label="Tarifa siguiente" class="pointer-events-auto w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Comprobador de cobertura de fibra (solo localidades con servicio) -->
+            <div id="coverageChecker" class="rounded-3xl bg-white border border-piedra-200 shadow-editorial p-5 sm:p-6 space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-piedra-100 text-oliva-900 border border-piedra-200">
+                    Comprobador rápido
+                  </span>
+                  <h2 class="text-lg sm:text-xl font-extrabold text-oliva-900 mt-1">Comprueba si tienes cobertura de fibra</h2>
+                </div>
+              </div>
+              <form id="coverageForm" class="flex flex-col sm:flex-row gap-2.5" novalidate>
+                <input
+                  id="coverageInput"
+                  type="text"
+                  list="coverageTownsList"
+                  placeholder="Escribe tu localidad (ej. Alcalá la Real, Charilla...)"
+                  aria-label="Localidad para comprobar cobertura"
+                  class="flex-1 px-4 py-3 rounded-xl bg-[#f4f5f7] border border-piedra-200 text-sm text-oliva-900 focus:outline-none focus:bg-white focus:border-oliva-900"
+                />
+                <datalist id="coverageTownsList">
+                  <option value="Alcalá la Real"></option>
+                  <option value="Charilla"></option>
+                  <option value="Castillo de Locubín"></option>
+                  <option value="Fuensanta de Martos"></option>
+                  <option value="Almedinilla"></option>
+                  <option value="Ventas del Carrizal"></option>
+                </datalist>
+                <button
+                  type="submit"
+                  class="px-5 py-3 rounded-xl bg-oliva-900 hover:bg-oliva-800 text-white font-bold text-sm transition-colors cursor-pointer shrink-0"
+                >
+                  Comprobar
+                </button>
+              </form>
+              <div id="coverageResult" class="hidden rounded-2xl p-4 text-xs sm:text-sm border"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bloques de valor (cierra la página principal en Soporte humano y directo) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mt-10 sm:mt-12">
+          <div class="bg-white rounded-2xl p-5 border border-piedra-200 shadow-editorial flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-oliva-100 text-oliva-900 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-esmeralda-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-oliva-900 text-base">Fibra simétrica sin cortes</h3>
+              <p class="text-sm text-slate-600 mt-1">Misma velocidad de subida y bajada para teletrabajo, clases online y streaming.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-piedra-200 shadow-editorial flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-oliva-100 text-oliva-900 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-esmeralda-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-oliva-900 text-base">Precios claros con IVA</h3>
+              <p class="text-sm text-slate-600 mt-1">Cuotas transparentes con IVA incluido y cobertura Orange en nuestras tarifas móviles.</p>
+            </div>
+          </div>
+
+          <div id="soporteHumanoBlock" class="bg-white rounded-2xl p-5 border border-piedra-200 shadow-editorial flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-oliva-100 text-oliva-900 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-esmeralda-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-oliva-900 text-base">Soporte humano y directo</h3>
+              <p class="text-sm text-slate-600 mt-1">Atención cercana en España que te ayuda antes, durante y después de tu alta.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Franja compacta de nuestras tiendas en la página principal -->
+        <div id="tiendasHome" aria-labelledby="tiendasHomeHeading" class="mt-6 pt-5 border-t border-piedra-200/80">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 id="tiendasHomeHeading" class="text-xs font-extrabold uppercase tracking-wider text-oliva-900">Nuestras tiendas</h2>
+            <span class="text-[11px] text-slate-500 font-medium">Atención presencial</span>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+            <div class="rounded-xl bg-white border border-piedra-200 px-2.5 py-2 flex items-center justify-between gap-1.5 shadow-2xs">
+              <div class="min-w-0">
+                <div class="text-[9.5px] sm:text-[10.5px] font-extrabold uppercase tracking-tighter text-oliva-900 leading-tight whitespace-normal">Castillo de Locubín</div>
+                <div class="text-[9.5px] text-slate-500 truncate mt-0.5">C/Veracruz 32 · <a href="tel:681671156" class="font-bold text-oliva-900 hover:text-[#e68a00]">681 671 156</a></div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=C%2F+Veracruz+32%2C+Castillo+de+Locub%C3%ADn%2C+Ja%C3%A9n" target="_blank" rel="noopener noreferrer" aria-label="Cómo llegar a Castillo de Locubín" title="Cómo llegar" class="w-6 h-6 rounded-lg bg-[#f4f5f7] hover:bg-oliva-900 text-[#f59e0b] hover:text-white border border-piedra-200 flex items-center justify-center shrink-0 transition-colors">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21.75c0 0 7.5-6.686 7.5-12.75A7.5 7.5 0 0 0 4.5 9c0 6.064 7.5 12.75 7.5 12.75Z" /><circle cx="12" cy="9" r="2.75" /></svg>
+              </a>
+            </div>
+            <div class="rounded-xl bg-white border border-piedra-200 px-2.5 py-2 flex items-center justify-between gap-1.5 shadow-2xs">
+              <div class="min-w-0">
+                <div class="text-[9.5px] sm:text-[10.5px] font-extrabold uppercase tracking-tighter text-oliva-900 leading-tight whitespace-normal">Almedinilla</div>
+                <div class="text-[9.5px] text-slate-500 truncate mt-0.5">C/Cerrillo 17 · <a href="tel:953584344" class="font-bold text-oliva-900 hover:text-[#e68a00]">953 584 344</a></div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=C%2F+Cerrillo+17%2C+Almedinilla%2C+C%C3%B3rdoba" target="_blank" rel="noopener noreferrer" aria-label="Cómo llegar a Almedinilla" title="Cómo llegar" class="w-6 h-6 rounded-lg bg-[#f4f5f7] hover:bg-oliva-900 text-[#f59e0b] hover:text-white border border-piedra-200 flex items-center justify-center shrink-0 transition-colors">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21.75c0 0 7.5-6.686 7.5-12.75A7.5 7.5 0 0 0 4.5 9c0 6.064 7.5 12.75 7.5 12.75Z" /><circle cx="12" cy="9" r="2.75" /></svg>
+              </a>
+            </div>
+            <div class="rounded-xl bg-white border border-piedra-200 px-2.5 py-2 flex items-center justify-between gap-1.5 shadow-2xs">
+              <div class="min-w-0">
+                <div class="text-[9.5px] sm:text-[10.5px] font-extrabold uppercase tracking-tighter text-oliva-900 leading-tight whitespace-normal">Alcalá la Real</div>
+                <div class="text-[9.5px] text-slate-500 truncate mt-0.5">Avda. Europa 2 · <a href="tel:953584344" class="font-bold text-oliva-900 hover:text-[#e68a00]">953 584 344</a></div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Avda.+Europa+2%2C+23680+Alcal%C3%A1+la+Real%2C+Ja%C3%A9n" target="_blank" rel="noopener noreferrer" aria-label="Cómo llegar a Alcalá la Real" title="Cómo llegar" class="w-6 h-6 rounded-lg bg-[#f4f5f7] hover:bg-oliva-900 text-[#f59e0b] hover:text-white border border-piedra-200 flex items-center justify-center shrink-0 transition-colors">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21.75c0 0 7.5-6.686 7.5-12.75A7.5 7.5 0 0 0 4.5 9c0 6.064 7.5 12.75 7.5 12.75Z" /><circle cx="12" cy="9" r="2.75" /></svg>
+              </a>
+            </div>
+            <div class="rounded-xl bg-white border border-piedra-200 px-2.5 py-2 flex items-center justify-between gap-1.5 shadow-2xs">
+              <div class="min-w-0">
+                <div class="text-[9.5px] sm:text-[10.5px] font-extrabold uppercase tracking-tighter text-oliva-900 leading-tight whitespace-normal">Fuensanta de Martos</div>
+                <div class="text-[9.5px] text-slate-500 truncate mt-0.5">C/Real 32 · <a href="tel:953059797" class="font-bold text-oliva-900 hover:text-[#e68a00]">953 059 797</a></div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=C%2F+Real+32%2C+Fuensanta+de+Martos%2C+Ja%C3%A9n" target="_blank" rel="noopener noreferrer" aria-label="Cómo llegar a Fuensanta de Martos" title="Cómo llegar" class="w-6 h-6 rounded-lg bg-[#f4f5f7] hover:bg-oliva-900 text-[#f59e0b] hover:text-white border border-piedra-200 flex items-center justify-center shrink-0 transition-colors">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21.75c0 0 7.5-6.686 7.5-12.75A7.5 7.5 0 0 0 4.5 9c0 6.064 7.5 12.75 7.5 12.75Z" /><circle cx="12" cy="9" r="2.75" /></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. TARIFAS POR CATEGORÍAS + TIENDAS EXCLUSIVAMENTE DEBAJO            -->
+    <!-- ===================================================================== -->
+    <section id="tarifas" data-menu-section="tarifas" class="hidden py-14 sm:py-20 bg-[#f4f5f7]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Nombre de la categoría visible (se elige desde el menú desplegable) -->
+        <h2 id="ratesTitle" class="text-center text-2xl sm:text-3xl font-extrabold text-oliva-900 tracking-tight mb-10">Solo Fibra</h2>
+
+        <!-- Cuadrícula dinámica de tarjetas de tarifas -->
+        <div id="ratesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch"></div>
+
+        <!-- Nuestras tiendas exclusivamente debajo de las tarjetas de tarifas -->
+        <div id="tiendas" aria-labelledby="tiendasHeading" class="mt-14 sm:mt-16 pt-12 border-t border-piedra-200">
+          <div class="text-center max-w-2xl mx-auto mb-9">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-oliva-900 bg-white px-3 py-1 rounded-full border border-piedra-200 shadow-2xs">
+              Atención presencial
+            </span>
+            <h2 id="tiendasHeading" class="text-2xl sm:text-3xl font-extrabold text-oliva-900 tracking-tight mt-2.5">
+              Nuestras tiendas
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-1.5">
+              Visítanos o llama directamente a tu tienda FibraOlé más cercana.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <!-- 1. Castillo de Locubín -->
+            <article class="rounded-3xl bg-white border border-piedra-200 shadow-editorial hover:shadow-elevated transition-all p-6 flex flex-col items-center text-center justify-between">
+              <div class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-2xl bg-[#f4f5f7] border border-piedra-200 text-[#f59e0b] flex items-center justify-center mb-4">
+                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21.75c0 0 7.5-6.686 7.5-12.75A7.5 7.5 0 0 0 4.5 9c0 6.064 7.5 12.75 7.5 12.75Z" />
+                    <circle cx="12" cy="9" r="2.75" />
+                  </svg>
+                </div>
+                <h3 class="text-base sm:text-lg font-extrabold uppercase tracking-wide text-oliva-900 leading-snug">
+                  CASTILLO DE<br />LOCUBÍN
+                </h3>
+                <p class="text-sm text-slate-600 font-medium mt-2">C/Veracruz 32</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-piedra-100 w-full flex flex-col items-center gap-2">
+                <a href="tel:681671156" class="text-sm sm:text-base font-bold text-oliva-900 hover:text-[#e68a00] transition-colors">681 671 156</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=C%2F+Veracruz+32%2C+Castillo+de+Locub%C3%ADn%2C+Ja%C3%A9n" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center justify-center gap-1.5 w-full px-3.5 py-2 rounded-xl bg-[#f4f5f7] hover:bg-oliva-900 text-oliva-900 hover:text-white border border-piedra-200 text-xs font-bold transition-colors">
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21.75c0 0 7.5-6.686 7.5-12.75A7.5 7.5 0 0 0 4.5 9c0 6.064 7.5 12.75 7.5 12.75Z" /><circle cx="12" cy="9" r="2.75" /></svg>
+                  <span>Cómo llegar</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- 2. Almedinilla -->
+            <article class="rounded-3xl bg-white border border-piedra-200 shadow-editorial hover:shadow-elevated transition-all p-6 flex flex-col items-center text-center justify-between">
+              <div class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-2xl bg-[#f4f5f7] border border-piedra-200 text-[#f59e0b] flex items-center justify-center mb-4">
+                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21.75c0 0 7.5-6.686 7.5-12.75A7.5 7.5 0 0 0 4.5 9c0 6.064 7.5 12.75 7.5 12.75Z" />
+                    <circle cx="12" cy="9" r="2.75" />
+                  </svg>
+                </div>
+                <h3 class="text-base sm:text-lg font-extrabold uppercase tracking-wide text-oliva-900 leading-snug">
+                  ALMEDINILLA
+                </h3>
+                <p class="text-sm text-slate-600 font-medium mt-2">C/Cerrillo 17</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-piedra-100 w-full flex flex-col items-center gap-1.5">
+                <a href="tel:953584344" class="text-sm sm:text-base font-bold text-oliva-900 hover:text-[#e68a00] transition-colors">953 584 344</a>
+                <a href="tel:694498620" class="text-sm sm:text-base font-bold text-oliva-900 hover:text-[#e68a00] transition-colors">694 498 620</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=C%2F+Cerrillo+17%2C+Almedinilla%2C+C%C3%B3rdoba" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center justify-center gap-1.5 w-full px-3.5 py-2 rounded-xl bg-[#f4f5f7] hover:bg-oliva-900 text-oliva-900 hover:text-white border border-piedra-200 text-xs font-bold transition-colors">
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21.75c0 0 7.5-6.686 7.5-12.75A7.5 7.5 0 0 0 4.5 9c0 6.064 7.5 12.75 7.5 12.75Z" /><circle cx="12" cy="9" r="2.75" /></svg>
+                  <span>Cómo llegar</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- 3. Alcalá la Real -->
+            <article class="rounded-3xl bg-white border border-piedra-200 shadow-editorial hover:shadow-elevated transition-all p-6 flex flex-col items-center text-center justify-between">
+              <div class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-2xl bg-[#f4f5f7] border border-piedra-200 text-[#f59e0b] flex items-center justify-center mb-4">
+                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21.75c0 0 7.5-6.686 7.5-12.75A7.5 7.5 0 0 0 4.5 9c0 6.064 7.5 12.75 7.5 12.75Z" />
+                    <circle cx="12" cy="9" r="2.75" />
+                  </svg>
+                </div>
+                <h3 class="text-base sm:text-lg font-extrabold uppercase tracking-wide text-oliva-900 leading-snug">
+                  ALCALÁ LA REAL
+                </h3>
+                <p class="text-sm text-slate-600 font-medium mt-2">Avda. Europa 2</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-piedra-100 w-full flex flex-col items-center gap-1.5">
+                <a href="tel:953584344" class="text-sm sm:text-base font-bold text-oliva-900 hover:text-[#e68a00] transition-colors">953 584 344</a>
+                <a href="tel:694498620" class="text-sm sm:text-base font-bold text-oliva-900 hover:text-[#e68a00] transition-colors">694 498 620</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Avda.+Europa+2%2C+23680+Alcal%C3%A1+la+Real%2C+Ja%C3%A9n" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center justify-center gap-1.5 w-full px-3.5 py-2 rounded-xl bg-[#f4f5f7] hover:bg-oliva-900 text-oliva-900 hover:text-white border border-piedra-200 text-xs font-bold transition-colors">
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21.75c0 0 7.5-6.686 7.5-12.75A7.5 7.5 0 0 0 4.5 9c0 6.064 7.5 12.75 7.5 12.75Z" /><circle cx="12" cy="9" r="2.75" /></svg>
+                  <span>Cómo llegar</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- 4. Fuensanta de Martos -->
+            <article class="rounded-3xl bg-white border border-piedra-200 shadow-editorial hover:shadow-elevated transition-all p-6 flex flex-col items-center text-center justify-between">
+              <div class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-2xl bg-[#f4f5f7] border border-piedra-200 text-[#f59e0b] flex items-center justify-center mb-4">
+                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21.75c0 0 7.5-6.686 7.5-12.75A7.5 7.5 0 0 0 4.5 9c0 6.064 7.5 12.75 7.5 12.75Z" />
+                    <circle cx="12" cy="9" r="2.75" />
+                  </svg>
+                </div>
+                <h3 class="text-base sm:text-lg font-extrabold uppercase tracking-wide text-oliva-900 leading-snug">
+                  FUENSANTA DE<br />MARTOS
+                </h3>
+                <p class="text-sm text-slate-600 font-medium mt-2">C/Real 32</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-piedra-100 w-full flex flex-col items-center gap-2">
+                <a href="tel:953059797" class="text-sm sm:text-base font-bold text-oliva-900 hover:text-[#e68a00] transition-colors">953 059 797</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=C%2F+Real+32%2C+Fuensanta+de+Martos%2C+Ja%C3%A9n" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center justify-center gap-1.5 w-full px-3.5 py-2 rounded-xl bg-[#f4f5f7] hover:bg-oliva-900 text-oliva-900 hover:text-white border border-piedra-200 text-xs font-bold transition-colors">
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21.75c0 0 7.5-6.686 7.5-12.75A7.5 7.5 0 0 0 4.5 9c0 6.064 7.5 12.75 7.5 12.75Z" /><circle cx="12" cy="9" r="2.75" /></svg>
+                  <span>Cómo llegar</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6A. VENTAJAS (SECCIÓN SELECCIONABLE DESDE MENÚ)                     -->
+    <!-- ===================================================================== -->
+    <section id="ventajas" data-menu-section="ventajas" class="hidden py-16 sm:py-24 bg-white border-y border-piedra-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-5 space-y-5">
+            <span class="text-xs font-bold uppercase tracking-widest text-esmeralda-700">Por qué elegir FibraOlé</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-oliva-900 tracking-tight leading-tight">
+              Telecomunicaciones sin rodeos, con cercanía real
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Te explicamos cada cuota con IVA incluido y te acompañamos en todo momento para que conectes tu casa o negocio sin complicaciones.
+            </p>
+            <div class="pt-2">
+              <button type="button" data-open-modal="llamada" class="px-5 py-3 rounded-xl bg-oliva-900 hover:bg-oliva-800 text-white font-semibold text-sm shadow-xs transition-colors cursor-pointer">
+                Solicitar asesoramiento gratuito
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <div class="p-6 rounded-2xl bg-[#f4f5f7] border border-piedra-200">
+              <div class="w-10 h-10 rounded-xl bg-white border border-piedra-200 text-oliva-900 flex items-center justify-center font-bold mb-4">01</div>
+              <h3 class="font-bold text-oliva-900 text-base">Instalación guiada y clara</h3>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Coordinamos la instalación contigo para tener tu conexión lista desde el primer día.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-[#f4f5f7] border border-piedra-200">
+              <div class="w-10 h-10 rounded-xl bg-white border border-piedra-200 text-oliva-900 flex items-center justify-center font-bold mb-4">02</div>
+              <h3 class="font-bold text-oliva-900 text-base">Portabilidad sin cortes</h3>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Conserva tu número actual sin trámites confusos ni interrupciones innecesarias.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-[#f4f5f7] border border-piedra-200">
+              <div class="w-10 h-10 rounded-xl bg-white border border-piedra-200 text-oliva-900 flex items-center justify-center font-bold mb-4">03</div>
+              <h3 class="font-bold text-oliva-900 text-base">Cobertura Orange en móvil</h3>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Líneas móviles y packs con cobertura Orange y cuotas claras con IVA incluido.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-[#f4f5f7] border border-piedra-200">
+              <div class="w-10 h-10 rounded-xl bg-white border border-piedra-200 text-oliva-900 flex items-center justify-center font-bold mb-4">04</div>
+              <h3 class="font-bold text-oliva-900 text-base">Soporte humano y directo</h3>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Atención directa y resolutiva tanto en tienda como por teléfono.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6B. PREGUNTAS FRECUENTES (SECCIÓN SELECCIONABLE DESDE MENÚ)          -->
+    <!-- ===================================================================== -->
+    <section id="faq" data-menu-section="faq" class="hidden py-16 sm:py-24 bg-[#f4f5f7]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10 sm:mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-esmeralda-700">Preguntas frecuentes</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-oliva-900 tracking-tight mt-2">
+            Resolvemos tus dudas antes de empezar
+          </h2>
+          <p class="text-slate-600 mt-2.5 text-sm sm:text-base">
+            Detalles claros sobre fibra simétrica, cobertura Orange, WIMAX, TV y portabilidad.
+          </p>
+        </div>
+
+        <div id="faqList" class="space-y-3.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 7. BLOQUE INFERIOR PERSISTENTE (#050507) EN TODAS LAS VISTAS          -->
+  <!-- ===================================================================== -->
+  <section id="persistentContactBar" aria-label="Información de contacto y redes sociales de FibraOlé" class="persistent-contact-footer border-t border-white/10 py-10 sm:py-12">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="max-w-md space-y-6">
+
+        <!-- Logotipo fibraolé en blanco con sonrisa ámbar-naranja -->
+        <div>
+          <a href="#inicio" class="inline-flex flex-col items-center group focus:outline-none">
+            <span class="persistent-contact-wordmark text-3xl sm:text-4xl">fibraolé</span>
+            <svg class="w-8 sm:w-9 h-3 mt-1 text-[#f59e0b] ml-[44%]" viewBox="0 0 44 12" fill="none" aria-hidden="true">
+              <path d="M3 2.5C12.5 9.5 31.5 9.5 41 2.5" stroke="currentColor" stroke-width="5.4" stroke-linecap="round" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Llama gratis al 953 584 344 -->
+        <a href="tel:953584344" class="flex items-center gap-4 group focus:outline-none">
+          <span class="w-12 h-12 flex items-center justify-center text-white shrink-0">
+            <svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M14.5 11.5C15.8 11.5 17 12.2 17.5 13.4L19.6 18.2C20.1 19.3 19.8 20.6 18.9 21.4L16.7 23.4C18.5 26.9 21.4 29.8 24.9 31.6L26.9 29.4C27.7 28.5 29 28.2 30.1 28.7L34.9 30.8C36.1 31.3 36.8 32.5 36.8 33.8V36.5C36.8 38.4 35.3 40 33.4 40C21.8 40 12.3 30.5 12.3 18.9C12.3 17 13.9 15.5 15.8 15.5H14.5V11.5Z" fill="currentColor" />
+              <rect x="25" y="7" width="16" height="12" rx="4" fill="currentColor" />
+              <path d="M29 19L27.5 22.5L32 19H29Z" fill="currentColor" />
+              <circle cx="29.5" cy="13" r="1.3" fill="#050507" />
+              <circle cx="33" cy="13" r="1.3" fill="#050507" />
+              <circle cx="36.5" cy="13" r="1.3" fill="#050507" />
+            </svg>
+          </span>
+          <div>
+            <div class="text-sm sm:text-base font-medium text-white/95 leading-snug">Llama gratis al</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight group-hover:text-[#f59e0b] transition-colors">953 584 344</div>
+          </div>
+        </a>
+
+        <!-- Teléfono de incidencias 694 498 620 -->
+        <a href="tel:694498620" class="flex items-center gap-4 group focus:outline-none">
+          <span class="w-12 h-12 flex items-center justify-center text-white shrink-0">
+            <svg class="w-11 h-11" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+              <path d="M13 13.5C10.5 13.5 8.5 15.5 8.5 18C8.5 20.2 10.1 22 12.2 22.4L16.5 23.2V26H35.5V23.2L39.8 22.4C41.9 22 43.5 20.2 43.5 18C43.5 15.5 41.5 13.5 39 13.5C37.3 13.5 35.8 14.4 35 15.8H17C16.2 14.4 14.7 13.5 13 13.5Z" fill="currentColor" />
+              <path d="M16 27.5C14.3 27.5 13 28.8 13 30.5V34.5C13 36.2 14.3 37.5 16 37.5H17.5V41.5C17.5 43.2 18.8 44.5 20.5 44.5H32.5C34.7 44.5 36.5 42.7 36.5 40.5V27.5H16Z" fill="currentColor" />
+            </svg>
+          </span>
+          <div>
+            <div class="text-sm sm:text-base font-medium text-white/95 leading-snug">Teléfono de incidencias</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight group-hover:text-[#f59e0b] transition-colors">694 498 620</div>
+          </div>
+        </a>
+
+        <!-- Redes sociales -->
+        <div class="pt-1 space-y-2.5">
+          <div class="text-base sm:text-lg font-medium text-white">Síguenos en:</div>
+          <div class="flex flex-wrap items-center gap-5 text-base sm:text-lg font-medium text-white">
+            <a href="https://www.facebook.com/share/14Q54k6n6y/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-[#f59e0b] transition-colors">
+              <span class="w-5 h-5 rounded-full bg-white text-[#050507] inline-flex items-center justify-center shrink-0">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.5v3.2h2.8V21h3.2z" />
+                </svg>
+              </span>
+              <span>Facebook</span>
+            </a>
+
+            <a href="https://www.instagram.com/fibraole/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-[#f59e0b] transition-colors">
+              <span class="w-5 h-5 rounded-full bg-white text-[#050507] inline-flex items-center justify-center shrink-0">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <rect x="4.5" y="4.5" width="15" height="15" rx="4" />
+                  <circle cx="12" cy="12" r="3.3" />
+                  <circle cx="16.4" cy="7.6" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </span>
+              <span>Instagram</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Enlaces legales al final (uno debajo de otro y con letra más pequeña) -->
+        <div class="pt-3 border-t border-white/10 flex flex-col items-start gap-1.5">
+          <button
+            type="button"
+            id="avisoLegalLinkBtn"
+            data-open-legal="aviso-legal"
+            class="inline-flex items-center text-[10px] sm:text-[11px] font-medium uppercase tracking-wider text-white/80 hover:text-[#f59e0b] no-underline transition-colors cursor-pointer"
+          >
+            AVISO LEGAL
+          </button>
+          <button
+            type="button"
+            id="politicaCookiesLinkBtn"
+            data-open-legal="cookies"
+            class="inline-flex items-center text-[10px] sm:text-[11px] font-medium uppercase tracking-wider text-white/80 hover:text-[#f59e0b] no-underline transition-colors cursor-pointer"
+          >
+            POLITICA DE COOKIES
+          </button>
+          <button
+            type="button"
+            id="politicaPrivacidadLinkBtn"
+            data-open-legal="privacidad"
+            class="inline-flex items-center text-[10px] sm:text-[11px] font-medium uppercase tracking-wider text-white/80 hover:text-[#f59e0b] no-underline transition-colors cursor-pointer"
+          >
+            POLITICA DE PRIVACIDAD
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. MODALES LEGALES Y DE CONTRATACIÓN / CONTACTO                      -->
+  <!-- ===================================================================== -->
+  <div
+    id="legalNoticeModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="legalModalTitle"
+    style="z-index: 10000;"
+    class="hidden fixed inset-0 bg-slate-950/65 flex items-center justify-center p-4 overflow-y-auto"
+  >
+    <div class="animate-panel-reveal relative w-full max-w-2xl rounded-3xl bg-white border border-piedra-200 shadow-elevated p-6 sm:p-8 my-auto text-slate-700">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-piedra-200">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-piedra-100 text-oliva-900 border border-piedra-200">
+            Información legal · FibraOlé
+          </span>
+          <h2 id="legalModalTitle" class="text-xl sm:text-2xl font-extrabold text-oliva-900 mt-1.5">AVISO LEGAL</h2>
+        </div>
+        <button
+          id="closeLegalModalBtn"
+          type="button"
+          aria-label="Cerrar aviso legal"
+          class="w-9 h-9 rounded-xl bg-piedra-100 hover:bg-piedra-200 text-oliva-900 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="mt-5 space-y-4 text-xs sm:text-sm leading-relaxed max-h-[68vh] overflow-y-auto pr-1">
+        <p>En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se exponen los datos identificativos del titular:</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong class="text-oliva-900">Denominación social:</strong> RUEDA SISTEMAS, S.L. (marca comercial: FibraOlé)</li>
+          <li><strong class="text-oliva-900">NIF:</strong> B23565849</li>
+          <li><strong class="text-oliva-900">Domicilio social:</strong> AVDA. DE EUROPA, 2 BAJO – 23680 ALCALÁ LA REAL (Jaén)</li>
+          <li><strong class="text-oliva-900">E-mail:</strong> info@insytec.es</li>
+          <li><strong class="text-oliva-900">Teléfono comercial:</strong> 953 584 344 · <strong class="text-oliva-900">Incidencias:</strong> 694 498 620</li>
+          <li><strong class="text-oliva-900">Dominio:</strong> insytec.es (y dominios asociados de FibraOlé)</li>
+          <li><strong class="text-oliva-900">Datos registrales:</strong> [Pendiente de completar: tomo, folio, hoja e inscripción en el Registro Mercantil de Jaén]</li>
+        </ul>
+        <p><strong class="text-oliva-900">Propiedad intelectual e industrial:</strong> Todos los contenidos, diseños, logotipos, textos y código de este sitio son titularidad de RUEDA SISTEMAS, S.L. o cuentan con licencia de uso.</p>
+        <p><strong class="text-oliva-900">Condiciones comerciales:</strong> Las tarifas mostradas incluyen IVA (21%) y quedan sujetas a validación de cobertura técnica, condiciones contractuales vigentes y disponibilidad.</p>
+      </div>
+      <div class="mt-6 pt-4 border-t border-piedra-200 flex justify-end">
+        <button type="button" data-close-modal="legalNoticeModal" class="px-5 py-2.5 rounded-xl bg-oliva-900 hover:bg-oliva-800 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+          Cerrar aviso legal
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="cookiePolicyModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cookieModalTitle"
+    style="z-index: 10000;"
+    class="hidden fixed inset-0 bg-slate-950/65 flex items-center justify-center p-4 overflow-y-auto"
+  >
+    <div class="animate-panel-reveal relative w-full max-w-2xl rounded-3xl bg-white border border-piedra-200 shadow-elevated p-6 sm:p-8 my-auto text-slate-700">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-piedra-200">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-piedra-100 text-oliva-900 border border-piedra-200">
+            Información legal · FibraOlé
+          </span>
+          <h2 id="cookieModalTitle" class="text-xl sm:text-2xl font-extrabold text-oliva-900 mt-1.5">POLITICA DE COOKIES</h2>
+        </div>
+        <button
+          id="closeCookieModalBtn"
+          type="button"
+          aria-label="Cerrar política de cookies"
+          class="w-9 h-9 rounded-xl bg-piedra-100 hover:bg-piedra-200 text-oliva-900 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="mt-5 space-y-4 text-xs sm:text-sm leading-relaxed max-h-[68vh] overflow-y-auto pr-1">
+        <p><strong class="text-oliva-900">Responsable:</strong> RUEDA SISTEMAS, S.L. (NIF: B23565849, info@insytec.es).</p>
+        <p>Este sitio utiliza principalmente recursos técnicos y almacenamiento local estrictamente necesarios para el funcionamiento de menús, pestañas de tarifas y modales.</p>
+        <p><strong class="text-oliva-900">Recursos de terceros:</strong> Se cargan hojas de estilo y tipografías externas (Tailwind CSS CDN y Google Fonts). Si en el futuro se incorporan cookies analíticas o publicitarias, se solicitará consentimiento previo mediante un panel de configuración.</p>
+        <p>Puedes eliminar o bloquear cookies desde la configuración de tu navegador (Chrome, Safari, Firefox, Edge).</p>
+      </div>
+      <div class="mt-6 pt-4 border-t border-piedra-200 flex justify-end">
+        <button type="button" data-close-modal="cookiePolicyModal" class="px-5 py-2.5 rounded-xl bg-oliva-900 hover:bg-oliva-800 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+          Cerrar política de cookies
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="privacyPolicyModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="privacyModalTitle"
+    style="z-index: 10000;"
+    class="hidden fixed inset-0 bg-slate-950/65 flex items-center justify-center p-4 overflow-y-auto"
+  >
+    <div class="animate-panel-reveal relative w-full max-w-2xl rounded-3xl bg-white border border-piedra-200 shadow-elevated p-6 sm:p-8 my-auto text-slate-700">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-piedra-200">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-piedra-100 text-oliva-900 border border-piedra-200">
+            Protección de datos · FibraOlé
+          </span>
+          <h2 id="privacyModalTitle" class="text-xl sm:text-2xl font-extrabold text-oliva-900 mt-1.5">POLITICA DE PRIVACIDAD</h2>
+        </div>
+        <button
+          id="closePrivacyModalBtn"
+          type="button"
+          aria-label="Cerrar política de privacidad"
+          class="w-9 h-9 rounded-xl bg-piedra-100 hover:bg-piedra-200 text-oliva-900 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="mt-5 space-y-4 text-xs sm:text-sm leading-relaxed max-h-[68vh] overflow-y-auto pr-1">
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong class="text-oliva-900">Responsable del tratamiento:</strong> RUEDA SISTEMAS, S.L. · NIF: B23565849 · AVDA. DE EUROPA, 2 BAJO – 23680 ALCALÁ LA REAL (Jaén) · <strong class="text-oliva-900">E-mail:</strong> info@insytec.es · <strong class="text-oliva-900">Tel.:</strong> 953 584 344.</li>
+          <li><strong class="text-oliva-900">Finalidad:</strong> Atender solicitudes de llamada, información de cobertura, presupuestos y gestiones precontractuales de telecomunicaciones.</li>
+          <li><strong class="text-oliva-900">Base jurídica:</strong> Consentimiento del interesado (art. 6.1.a RGPD) y, en su caso, aplicación de medidas precontractuales (art. 6.1.b RGPD).</li>
+          <li><strong class="text-oliva-900">Destinatarios y encargados:</strong> No se ceden datos a terceros salvo obligación legal o proveedores necesarios para la prestación (como el servicio de tramitación de formularios Web3Forms, con las garantías aplicables).</li>
+          <li><strong class="text-oliva-900">Conservación:</strong> Durante el tiempo necesario para gestionar la consulta o relación comercial y los plazos legales aplicables.</li>
+          <li><strong class="text-oliva-900">Derechos:</strong> Acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <strong class="text-oliva-900">info@insytec.es</strong>. También puedes reclamar ante la Agencia Española de Protección de Datos (AEPD).</li>
+        </ul>
+      </div>
+      <div class="mt-6 pt-4 border-t border-piedra-200 flex justify-end">
+        <button type="button" data-close-modal="privacyPolicyModal" class="px-5 py-2.5 rounded-xl bg-oliva-900 hover:bg-oliva-800 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+          Cerrar política de privacidad
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal interactivo de contratación / llamada / contacto (#hireModal / #contactModal) -->
+  <div
+    id="hireModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    style="z-index: 10000;"
+    class="hidden fixed inset-0 bg-slate-950/60 flex items-center justify-center p-4 overflow-y-auto"
+  >
+    <div class="animate-panel-reveal relative w-full max-w-lg rounded-3xl bg-white border border-piedra-200 shadow-elevated p-6 sm:p-7 my-auto">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-piedra-100">
+        <div>
+          <span id="modalBadge" class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-piedra-100 text-oliva-900 border border-piedra-200">
+            Atención FibraOlé
+          </span>
+          <h2 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-oliva-900 mt-1.5">Solicitar tarifa o llamada</h2>
+          <p id="modalSubtitle" class="text-xs sm:text-sm text-slate-600 mt-1">Completa los datos y te contactamos para gestionar tu solicitud sin compromiso.</p>
+        </div>
+        <button
+          id="closeModalBtn"
+          type="button"
+          aria-label="Cerrar ventana"
+          class="w-9 h-9 rounded-xl bg-piedra-100 hover:bg-piedra-200 text-oliva-900 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div id="selectedPlanBanner" class="hidden mt-4 p-3.5 rounded-2xl bg-[#f4f5f7] border border-piedra-200 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-oliva-700">Tarifa seleccionada</div>
+          <div id="selectedPlanName" class="text-sm font-extrabold text-oliva-900"></div>
+        </div>
+        <div id="selectedPlanPrice" class="text-base font-black text-oliva-900 shrink-0"></div>
+      </div>
+
+      <form id="hireForm" class="mt-5 space-y-4" novalidate>
+        <div>
+          <label for="leadName" class="block text-xs sm:text-sm font-bold text-oliva-900 mb-1">Nombre y apellidos *</label>
+          <input
+            id="leadName"
+            name="leadName"
+            type="text"
+            placeholder="Ej. Lucía Navarro"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#f4f5f7] border border-piedra-200 text-sm text-oliva-900 focus:outline-none focus:bg-white focus:border-oliva-900"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="leadPhone" class="block text-xs sm:text-sm font-bold text-oliva-900 mb-1">Teléfono o email de contacto *</label>
+            <input
+              id="leadPhone"
+              name="leadPhone"
+              type="text"
+              placeholder="Ej. 600 123 456 o correo@ejemplo.es"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#f4f5f7] border border-piedra-200 text-sm text-oliva-900 focus:outline-none focus:bg-white focus:border-oliva-900"
+            />
+          </div>
+
+          <div>
+            <label for="leadPlanSelect" class="block text-xs sm:text-sm font-bold text-oliva-900 mb-1">Plan o categoría *</label>
+            <select
+              id="leadPlanSelect"
+              name="leadPlanSelect"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#f4f5f7] border border-piedra-200 text-sm text-oliva-900 focus:outline-none focus:bg-white focus:border-oliva-900"
+            >
+              <option value="">Selecciona un plan o categoría...</option>
+              <optgroup label="Solo Fibra">
+                <option value="SUPER WIFI MESH (5,00€/mes IVA incl.)">SUPER WIFI MESH — 5,00€/mes IVA incl.</option>
+                <option value="Fibra Hogar 600 Mb (22,90€/mes IVA incl.)">Fibra Hogar 600 Mb — 22,90€/mes IVA incl.</option>
+                <option value="Fibra Ultra 1 Gbps (25,90€/mes IVA incl.)">Fibra Ultra 1 Gbps — 25,90€/mes IVA incl.</option>
+              </optgroup>
+              <optgroup label="Solo Móvil">
+                <option value="Móvil Ligero 80 GB (7,90€/mes IVA incl.)">Móvil Ligero 80 GB — 7,90€/mes IVA incl.</option>
+                <option value="Móvil Activo 150 GB (9,90€/mes IVA incl.)">Móvil Activo 150 GB — 9,90€/mes IVA incl.</option>
+                <option value="Móvil Amplio 250 GB (14,90€/mes IVA incl.)">Móvil Amplio 250 GB — 14,90€/mes IVA incl.</option>
+              </optgroup>
+              <optgroup label="Fibra + Móvil">
+                <option value="FIBRA 600 + MOVIL 80GB (30,80€/mes IVA incl.)">FIBRA 600 + MOVIL 80GB — 30,80€/mes IVA incl.</option>
+                <option value="FIBRA 1000 + MOVIL DATOS ILIMITADOS (35,80€/mes IVA incl.)">FIBRA 1000 + MOVIL DATOS ILIMITADOS — 35,80€/mes IVA incl.</option>
+                <option value="FIBRA 600 + 3 MOVIL 120GB (41,80€/mes IVA incl.)">FIBRA 600 + 3 MOVIL 120GB — 41,80€/mes IVA incl.</option>
+                <option value="FIBRA 1000 + 3 MOVIL 120GB (44,80€/mes IVA incl.)">FIBRA 1000 + 3 MOVIL 120GB — 44,80€/mes IVA incl.</option>
+              </optgroup>
+              <optgroup label="Compartida">
+                <option value="COMPARTIDA + 2 MOVIL 120GB (19,90€/mes IVA incl.)">COMPARTIDA + 2 MOVIL 120GB — 19,90€/mes IVA incl.</option>
+                <option value="COMPARTIDA + 2 MOVIL 200GB (24,90€/mes IVA incl.)">COMPARTIDA + 2 MOVIL 200GB — 24,90€/mes IVA incl.</option>
+                <option value="COMPARTIDA + 3 MOVIL 300GB (36,90€/mes IVA incl.)">COMPARTIDA + 3 MOVIL 300GB — 36,90€/mes IVA incl.</option>
+              </optgroup>
+              <optgroup label="WIMAX">
+                <option value="WIMAX 50 (25,90€/mes IVA incl.)">WIMAX 50 — 25,90€/mes IVA incl.</option>
+              </optgroup>
+              <optgroup label="TV">
+                <option value="ZAPI TV 1 (7,90€/mes IVA incl.)">ZAPI TV 1 — 7,90€/mes IVA incl.</option>
+                <option value="ZAPI Decoder (3,00€/mes IVA incl.)">ZAPI Decoder — 3,00€/mes IVA incl.</option>
+                <option value="Olé TV Esencial (6,90€/mes IVA incl.)">Olé TV Esencial — 6,90€/mes IVA incl.</option>
+                <option value="Olé TV Familiar (10,90€/mes IVA incl.)">Olé TV Familiar — 10,90€/mes IVA incl.</option>
+                <option value="Olé TV Total (14,90€/mes IVA incl.)">Olé TV Total — 14,90€/mes IVA incl.</option>
+              </optgroup>
+              <optgroup label="Otras consultas">
+                <option value="Consulta de cobertura / Te llamamos gratis">Consulta de cobertura / Te llamamos gratis</option>
+                <option value="Portabilidad y atención directa">Portabilidad y atención directa</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="leadMessage" class="block text-xs sm:text-sm font-bold text-oliva-900 mb-1">Comentarios opcionales (código postal, portabilidad, horario)</label>
+          <textarea
+            id="leadMessage"
+            name="leadMessage"
+            rows="3"
+            placeholder="Ej. Código postal 23680, quiero portabilidad o que me llamen por la mañana..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#f4f5f7] border border-piedra-200 text-sm text-oliva-900 focus:outline-none focus:bg-white focus:border-oliva-900"
+          ></textarea>
+        </div>
+
+        <label class="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer select-none">
+          <input id="leadPrivacyConsent" name="leadPrivacyConsent" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-piedra-300 text-oliva-900 focus:ring-oliva-900" />
+          <span>
+            He leído y acepto la
+            <button type="button" data-open-legal="privacidad" class="font-bold text-oliva-900 underline hover:text-esmeralda-700 cursor-pointer">Política de Privacidad</button>
+            de RUEDA SISTEMAS, S.L. para atender mi solicitud. *
+          </span>
+        </label>
+
+        <p id="formErrorMsg" role="alert" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5"></p>
+
+        <div class="pt-1 flex flex-col sm:flex-row gap-2.5">
+          <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-oliva-900 hover:bg-oliva-800 text-white font-bold text-sm transition-colors cursor-pointer">
+            Enviar solicitud
+          </button>
+          <button type="button" data-close-modal="hireModal" class="py-3 px-4 rounded-xl bg-piedra-100 hover:bg-piedra-200 text-oliva-900 font-semibold text-sm transition-colors cursor-pointer">
+            Cancelar
+          </button>
+        </div>
+      </form>
+
+      <!-- Estado de confirmación inmediato tras envío válido -->
+      <div id="formSuccessBox" class="hidden mt-5 p-5 rounded-2xl bg-[#f4f5f7] border border-piedra-200 space-y-4">
+        <div class="text-center space-y-1.5">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white text-oliva-900 border border-piedra-200">
+            Solicitud confirmada
+          </span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-oliva-900">¡Hemos recibido tu solicitud!</h3>
+          <p class="text-xs sm:text-sm text-slate-600">Resumen de los datos enviados a FibraOlé:</p>
+        </div>
+
+        <dl id="submittedSummaryList" class="bg-white rounded-2xl p-4 border border-piedra-200 space-y-2 text-xs sm:text-sm text-slate-700"></dl>
+
+        <div class="pt-1 flex flex-col sm:flex-row gap-2.5">
+          <button
+            type="button"
+            id="sendAnotherRequestBtn"
+            class="flex-1 py-2.5 px-4 rounded-xl bg-white hover:bg-piedra-100 text-oliva-900 border border-piedra-200 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+          >
+            Enviar otra solicitud
+          </button>
+          <button
+            type="button"
+            data-close-modal="hireModal"
+            class="flex-1 py-2.5 px-4 rounded-xl bg-oliva-900 hover:bg-oliva-800 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+          >
+            Cerrar ventana
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPT PRINCIPAL SEGURO EN TRY/CATCH TRAS DOMCONTENTLOADED             -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Datos de tarifas de las 6 categorías con 4 viñetas por tarjeta y frase de contratación encima de ¡LO QUIERO!
+      const RATES_DATA = {
+        'solo-fibra': [
+          {
+            id: 'sf-mesh',
+            categoryLabel: 'Solo Fibra',
+            name: 'SUPER WIFI MESH',
+            hirePhrase: 'Amplía la señal WiFi por toda tu vivienda: pídelo hoy.',
+            price: '5,00€',
+            billingNote: '/mes IVA incl.',
+            features: [
+              'Equipo WiFi Mesh para ampliar cobertura en casa',
+              'Fibra simétrica compatible de alta estabilidad',
+              'Instalación y puesta a punto guiada',
+              'Sin permanencia oculta'
+            ]
+          },
+          {
+            id: 'sf-600',
+            categoryLabel: 'Solo Fibra',
+            name: 'Fibra Hogar 600 Mb',
+            hirePhrase: 'Fibra simétrica ágil para tu hogar sin esperas: contrátala hoy.',
+            price: '22,90€',
+            billingNote: '/mes IVA incl.',
+            features: [
+              'Fibra óptica simétrica 600 Mb de subida y bajada',
+              'Llamadas incluidas a fijos y móviles nacionales',
+              'Router WiFi instalado y listo para usar',
+              'Cuota transparente'
+            ]
+          },
+          {
+            id: 'sf-1gb',
+            categoryLabel: 'Solo Fibra',
+            name: 'Fibra Ultra 1 Gbps',
+            hirePhrase: 'Máxima velocidad simétrica para varios dispositivos: elígela ya.',
+            price: '25,90€',
+            billingNote: '/mes IVA incl.',
+            features: [
+              'Fibra óptica simétrica 1 Gbps de subida y bajada',
+              'Llamadas incluidas a fijos y móviles nacionales',
+              'Ideal para teletrabajo, streaming y descargas rápidas',
+              'Cuota transparente'
+            ]
+          }
+        ],
+        'compartida': [
+          {
+            id: 'comp-2-120',
+            categoryLabel: 'Tarifas compartidas',
+            name: 'COMPARTIDA + 2 MOVIL 120GB',
+            hirePhrase: 'Comparte 120 GB entre dos líneas con claridad: pídela hoy.',
+            price: '19,90€',
+            billingNote: '/mes IVA incl.',
+            features: [
+              'Con cobertura Orange',
+              'Datos incluidos: 120 GB compartidos 5G (2 líneas)',
+              'Llamadas ilimitadas en las líneas incluidas',
+              'Roaming UE incluido'
+            ]
+          },
+          {
+            id: 'comp-2-200',
+            categoryLabel: 'Tarifas compartidas',
+            name: 'COMPARTIDA + 2 MOVIL 200GB',
+            hirePhrase: '200 GB compartidos para dos líneas sin límites: contrátala ya.',
+            price: '24,90€',
+            billingNote: '/mes IVA incl.',
+            features: [
+              'Con cobertura Orange',
+              'Datos incluidos: 200 GB compartidos 5G (2 líneas)',
+              'Llamadas ilimitadas en las líneas incluidas',
+              'Roaming UE incluido'
+            ]
+          },
+          {
+            id: 'comp-3-300',
+            categoryLabel: 'Tarifas compartidas',
+            name: 'COMPARTIDA + 3 MOVIL 300GB',
+            hirePhrase: '300 GB compartidos para tres líneas en casa o equipo: pídela hoy.',
+            price: '36,90€',
+            billingNote: '/mes IVA incl.',
+            features: [
+              'Con cobertura Orange',
+              'Datos incluidos: 300 GB compartidos 5G (3 líneas)',
+              'Llamadas ilimitadas en las líneas incluidas',
+              'Roaming UE incluido'
+            ]
+          }
+        ],
+        'solo-movil': [
+          {
+            id: 'sm-80',
+            categoryLabel: 'Tarifa con cobertura móvil Orange',
+            name: 'Móvil Ligero 80 GB',
+            hirePhrase: '80 GB listos para tu día a día: actívala ahora.',
+            price: '7,90€',
+            billingNote: '/mes IVA incl.',
+            features: [
+              'Con cobertura Orange',
+              'Datos incluidos: 80 GB 5G',
+              'Llamadas ilimitadas a fijos y móviles nacionales',
+              'Roaming UE incluido'
+            ]
+          },
+          {
+            id: 'sm-150',
+            categoryLabel: 'Tarifa con cobertura móvil Orange',
+            name: 'Móvil Activo 150 GB',
+            hirePhrase: 'Más datos móviles para navegar sin pausas: pídela hoy.',
+            price: '9,90€',
+            billingNote: '/mes IVA incl.',
+            features: [
+              'Con cobertura Orange',
+              'Datos incluidos: 150 GB 5G',
+              'Llamadas ilimitadas a fijos y móviles nacionales',
+              'Roaming UE incluido'
+            ]
+          },
+          {
+            id: 'sm-250',
+            categoryLabel: 'Tarifa con cobertura móvil Orange',
+            name: 'Móvil Amplio 250 GB',
+            hirePhrase: 'Gran capacidad móvil sin complicaciones: hazla tuya hoy.',
+            price: '14,90€',
+            billingNote: '/mes IVA incl.',
+            features: [
+              'Con cobertura Orange',
+              'Datos incluidos: 250 GB 5G',
+              'Llamadas ilimitadas a fijos y móviles nacionales',
+              'Roaming UE incluido'
+            ]
+          }
+        ],
+        'movistar': [
+          {
+            id: 'mv-80',
+            categoryLabel: 'Tarifas con cobertura móvil Movistar',
+            name: 'Móvil Ligero 80 GB',
+            hirePhrase: '80 GB listos para tu día a día: actívala ahora.',
+            price: '7,90€',
+            billingNote: '/mes IVA incl.',
+            features: [
+              'Con cobertura Movistar',
+              'Datos incluidos: 80 GB 5G',
+              'Llamadas ilimitadas a fijos y móviles nacionales',
+              'Roaming UE incluido'
+            ]
+          },
+          {
+            id: 'mv-150',
+            categoryLabel: 'Tarifa con cobertura móvil Movistar',
+            name: 'Móvil Activo 150 GB',
+            hirePhrase: 'Más datos móviles para navegar sin pausas: pídela hoy.',
+            price: '9,90€',
+            billingNote: '/mes IVA incl.',
+            features: [
+              'Con cobertura Movistar',
+              'Datos incluidos: 150 GB 5G',
+              'Llamadas ilimitadas a fijos y móviles nacionales',
+              'Roaming UE incluido'
+            ]
+          },
+          {
+            id: 'mv-250',
+            categoryLabel: 'Tarifa con cobertura móvil Movistar',
+            name: 'Móvil Amplio 250 GB',
+            hirePhrase: 'Gran capacidad móvil sin complicaciones: hazla tuya hoy.',
+            price: '14,90€',
+            billingNote: '/mes IVA incl.',
+            features: [
+              'Con cobertura Movistar',
+              'Datos incluidos: 250 GB 5G',
+              'Llamadas ilimitadas a fijos y móviles nacionales',
+              'Roaming UE incluido'
+            ]
+          }
+        ],
+        'fibra-movil': [
+          {
+            id: 'fm-600-80',
+            categoryLabel: 'Fibra + Móvil',
+            name: 'FIBRA 600 + MOVIL 80GB',
+            hirePhrase: 'Tu pack combinado de fibra 600 y móvil 80 GB: contrátalo hoy.',
+            price: '30,80€',
+            billingNote: '/mes IVA incl.',
+            features: [
+              'Con cobertura Orange',
+              'Datos incluidos: 80 GB 5G + Fibra simétrica 600 Mb',
+              'Llamadas ilimitadas a fijos y móviles nacionales',
+              'Roaming UE incluido'
+            ]
+          },
+          {
+            id: 'fm-1000-ilimitados',
+            categoryLabel: 'Fibra + Móvil',
+            name: 'FIBRA 1000 + MOVIL DATOS ILIMITADOS',
+            hirePhrase: 'Fibra 1000 y datos móviles ilimitados en un solo recibo: pídelo ya.',
+            price: '35,80€',
+            billingNote: '/mes IVA incl.',
+            features: [
+              'Con cobertura Orange',
+              'Datos incluidos: Datos móviles ilimitados + Fibra simétrica 1000 Mb',
+              'Llamadas ilimitadas a fijos y móviles nacionales',
+              'Roaming UE incluido'
+            ]
+          },
+          {
+            id: 'fm-600-3-120',
+            categoryLabel: 'Fibra + Móvil',
+            name: 'FIBRA 600 + 3 MOVIL 120GB',
+            hirePhrase: 'Fibra 600 con 3 líneas móviles y 120 GB: elígelo hoy.',
+            price: '41,80€',
+            billingNote: '/mes IVA incl.',
+            features: [
+              'Con cobertura Orange',
+              'Datos incluidos: 120 GB 5G en 3 líneas + Fibra simétrica 600 Mb',
+              'Llamadas ilimitadas a fijos y móviles nacionales',
+              'Roaming UE incluido'
+            ]
+          },
+          {
+            id: 'fm-1000-3-120',
+            categoryLabel: 'Fibra + Móvil',
+            name: 'FIBRA 1000 + 3 MOVIL 120GB',
+            hirePhrase: 'Máxima fibra 1000 con 3 líneas móviles y 120 GB: contrátalo hoy.',
+            price: '44,80€',
+            billingNote: '/mes IVA incl.',
+            features: [
+              'Con cobertura Orange',
+              'Datos incluidos: 120 GB 5G en 3 líneas + Fibra simétrica 1000 Mb',
+              'Llamadas ilimitadas a fijos y móviles nacionales',
+              'Roaming UE incluido'
+            ]
+          }
+        ],
+        'wimax': [
+          {
+            id: 'wmx-50',
+            categoryLabel: 'WIMAX',
+            name: 'WIMAX 50',
+            hirePhrase: 'ALTA GRATIS',
+            price: '25,90€',
+            billingNote: '/mes IVA incl.',
+            features: [
+              'Internet inalámbrico WiMAX de hasta 50 Mb',
+              'Alta gratis',
+              'Navegación ilimitada sin tope de gigas',
+              'Router WiFi configurado'
+            ]
+          }
+        ],
+        'tv': [
+          {
+            id: 'tv-zapi-1',
+            categoryLabel: 'TV',
+            name: 'ZAPI TV 1',
+            hirePhrase: 'Añade ZAPI TV 1 a tu hogar: pídela hoy.',
+            price: '7,90€',
+            billingNote: '/mes IVA incl.',
+            features: [
+              'Plan de televisión ZAPI TV 1',
+              'IVA incluido',
+              'Consulta las condiciones generales'
+            ]
+          },
+          {
+            id: 'tv-zapi-decoder',
+            categoryLabel: 'TV',
+            name: 'ZAPI Decoder',
+            hirePhrase: 'Completa tu televisión con ZAPI Decoder: pídelo hoy.',
+            price: '3,00€',
+            billingNote: '/mes IVA incl.',
+            features: [
+              'Decodificador para ZAPI TV',
+              'IVA incluido',
+              'Consulta las condiciones generales'
+            ]
+          },
+          {
+            id: 'tv-esencial',
+            categoryLabel: 'TV',
+            name: 'Olé TV Esencial',
+            hirePhrase: 'Canales y entretenimiento para toda la familia: pídela hoy.',
+            price: '6,90€',
+            billingNote: '/mes IVA incl.',
+            features: [
+              'Canales generalistas, actualidad y entretenimiento en HD',
+              'Acceso multipantalla en televisor, móvil o tablet',
+              'Control de directos, pausa y últimos contenidos',
+              'Cuota clara sin permanencia con IVA incluido'
+            ]
+          },
+          {
+            id: 'tv-familiar',
+            categoryLabel: 'TV',
+            name: 'Olé TV Familiar',
+            hirePhrase: 'Cine, series, documentales e infantil en un solo plan: elígela ya.',
+            price: '10,90€',
+            billingNote: '/mes IVA incl.',
+            features: [
+              'Canales de cine, series, documentales e infantil',
+              'Acceso multipantalla en televisor, móvil o tablet',
+              'Control de directos, pausa y grabaciones en la nube',
+              'Cuota clara sin permanencia con IVA incluido'
+            ]
+          },
+          {
+            id: 'tv-total',
+            categoryLabel: 'TV',
+            name: 'Olé TV Total',
+            hirePhrase: 'Todo el entretenimiento y deportes en tu pantalla: contrátala hoy.',
+            price: '14,90€',
+            billingNote: '/mes IVA incl.',
+            features: [
+              'Programación completa con cine, series y deportes',
+              'Acceso multipantalla simultáneo en varios dispositivos',
+              'Control de directos, pausa y contenidos bajo demanda',
+              'Cuota clara sin permanencia con IVA incluido'
+            ]
+          }
+        ]
+      };
+
+      const INFO_PANELS_DATA = {
+        'mapa-despliegue': {
+          tag: 'Cobertura · Despliegue',
+          title: 'Mapa de despliegue y verificación de portal',
+          lead: 'Revisamos la disponibilidad de fibra simétrica, WIMAX y cobertura móvil en tu calle o finca de forma clara y directa.',
+          points: [
+            { heading: 'Revisión de portal y caja', text: 'Comprobamos el acceso de tu edificio o vivienda antes de agendar.' },
+            { heading: 'Alternativa WiMAX', text: 'Donde aún no llega la fibra, valoramos conexión inalámbrica WiMAX.' },
+            { heading: 'Cobertura Orange', text: 'Líneas móviles y packs con cobertura Orange.' },
+            { heading: 'Trato cercano', text: 'Te informamos con honestidad en tienda o por teléfono.' }
+          ],
+          ctaText: 'Solicita una llamada y revisamos la cobertura en tu dirección.'
+        },
+        'fibra-rural-urbana': {
+          tag: 'Cobertura · Rural y Urbana',
+          title: 'Fibra simétrica rural y urbana',
+          lead: 'Misma velocidad de subida y bajada para trabajar, estudiar o disfrutar de contenidos sin interrupciones.',
+          points: [
+            { heading: 'Subida y bajada simétricas', text: 'Envía archivos, haz videollamadas y conecta varios equipos a la vez.' },
+            { heading: 'Instalación limpia', text: 'Adaptamos el tendido del cable y dejamos el router operativo.' },
+            { heading: 'Sin letra pequeña', text: 'Precios con IVA incluido desde el primer día.' },
+            { heading: 'Soporte directo', text: 'Atención cercana cuando necesites ayuda o revisión.' }
+          ],
+          ctaText: 'Consúltanos sobre fibra simétrica para tu vivienda o negocio.'
+        },
+        'config-wifi': {
+          tag: 'Servicios / Ayuda · WiFi',
+          title: 'Configuración WiFi y Super WiFi Mesh',
+          lead: 'Mejora el alcance de tu red doméstica o comercial colocando bien el router y apoyándote en nodos Mesh.',
+          points: [
+            { heading: 'Ubicación óptima', text: 'Coloca el router en zona despejada y elevada para mejor reparto.' },
+            { heading: 'Bandas 2.4 GHz y 5 GHz', text: 'Combina alcance y velocidad según la distancia de cada equipo.' },
+            { heading: 'Super WiFi Mesh', text: 'Extiende la cobertura a plantas o habitaciones más alejadas.' },
+            { heading: 'Asistencia guiada', text: 'Te ayudamos a configurar tu red paso a paso.' }
+          ],
+          ctaText: '¿Quieres mejorar el WiFi de tu casa o negocio?'
+        },
+        'portabilidad': {
+          tag: 'Servicios / Ayuda · Portabilidad',
+          title: 'Portabilidad conservando tu número',
+          lead: 'Trae tu número actual de móvil o fijo a FibraOlé de forma ordenada y sin complicaciones.',
+          points: [
+            { heading: 'Conserva tu número', text: 'Mantén el mismo número de siempre sin avisar de cambios.' },
+            { heading: 'Gestión sencilla', text: 'Te indicamos cada paso de la portabilidad con claridad.' },
+            { heading: 'Sin cortes largos', text: 'Transición coordinada para mantener tu comunicación activa.' },
+            { heading: 'Atención personal', text: 'Resolvemos cualquier duda antes y durante el cambio.' }
+          ],
+          ctaText: 'Pide que te llamemos para gestionar tu portabilidad.'
+        }
+      };
+
+      const FAQ_DATA = [
+        {
+          question: '¿Cómo sé si llega la fibra o WIMAX a mi domicilio?',
+          answer: 'Puedes llamarnos gratis al 953 584 344, visitar cualquiera de nuestras tiendas o solicitar una llamada desde la web para revisar tu dirección.'
+        },
+        {
+          question: '¿Las tarifas de móvil y compartida tienen cobertura Orange?',
+          answer: 'Sí, nuestras tarifas móviles, de Fibra + Móvil y compartidas cuentan con cobertura Orange.'
+        },
+        {
+          question: '¿Los precios mostrados incluyen IVA?',
+          answer: 'Sí, todas las cuotas de Solo Fibra, Solo Móvil, Fibra + Móvil, Compartida, WIMAX y TV se muestran con IVA incluido.'
+        },
+        {
+          question: '¿Qué incluye la categoría TV?',
+          answer: 'Ofrecemos opciones de televisión con canales en HD, acceso multipantalla y funciones de control de directo y contenidos bajo demanda.'
+        }
+      ];
+
+      let activeCategory = 'solo-fibra';
+      let modalMode = 'llamada';
+      let selectedPlan = null;
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function syncBodyScrollLock() {
+        const drawerOpen = Boolean(document.getElementById('mobileDrawer')?.classList.contains('is-open'));
+        const anyModalOpen = ['hireModal', 'legalNoticeModal', 'cookiePolicyModal', 'privacyPolicyModal']
+          .some((id) => {
+            const el = document.getElementById(id);
+            return el && !el.classList.contains('hidden');
+          });
+        document.body.classList.toggle('overflow-hidden', Boolean(drawerOpen || anyModalOpen));
+      }
+
+      function setMobileMenuState(shouldOpen) {
+        const drawer = document.getElementById('mobileDrawer');
+        const backdrop = document.getElementById('mobileDrawerBackdrop');
+        const toggles = document.querySelectorAll('#mobileMenuBtn, [data-mobile-menu-toggle]');
+        const openIcon = document.getElementById('menuIconOpen');
+        const closeIcon = document.getElementById('menuIconClose');
+
+        if (!drawer || !backdrop) return;
+
+        if (backdrop.parentElement !== document.body) document.body.appendChild(backdrop);
+        if (drawer.parentElement !== document.body) document.body.appendChild(drawer);
+
+        drawer.classList.remove('hidden');
+        backdrop.classList.remove('hidden');
+        drawer.classList.toggle('is-open', shouldOpen);
+        backdrop.classList.toggle('is-open', shouldOpen);
+        drawer.setAttribute('aria-hidden', String(!shouldOpen));
+
+        drawer.style.visibility = shouldOpen ? 'visible' : 'hidden';
+        drawer.style.opacity = shouldOpen ? '1' : '0';
+        drawer.style.pointerEvents = shouldOpen ? 'auto' : 'none';
+        drawer.style.transform = shouldOpen ? 'translateY(0)' : 'translateY(-10px)';
+
+        backdrop.style.visibility = shouldOpen ? 'visible' : 'hidden';
+        backdrop.style.opacity = shouldOpen ? '1' : '0';
+        backdrop.style.pointerEvents = shouldOpen ? 'auto' : 'none';
+
+        if (openIcon) openIcon.classList.toggle('hidden', shouldOpen);
+        if (closeIcon) closeIcon.classList.toggle('hidden', !shouldOpen);
+        toggles.forEach((btn) => btn.setAttribute('aria-expanded', String(shouldOpen)));
+        syncBodyScrollLock();
+      }
+
+      function closeMobileMenu() {
+        setMobileMenuState(false);
+      }
+
+      function closeAllDropdowns() {
+        document.querySelectorAll('.dropdown-panel').forEach((panel) => panel.classList.add('hidden'));
+        document.querySelectorAll('.dropdown-trigger').forEach((btn) => {
+          btn.setAttribute('aria-expanded', 'false');
+          const svg = btn.querySelector('svg');
+          if (svg) svg.classList.remove('rotate-180');
+        });
+      }
+
+      function showHomeView() {
+        document.body.classList.remove('tariffs-only-view');
+        document.querySelectorAll('[data-menu-section]').forEach((sec) => {
+          sec.classList.add('hidden');
+        });
+      }
+
+      function showSectionView(sectionId) {
+        const target = document.getElementById(sectionId);
+        if (!target) return;
+
+        if (sectionId === 'tarifas') {
+          document.body.classList.add('tariffs-only-view');
+          document.querySelectorAll('[data-menu-section]').forEach((sec) => {
+            sec.classList.toggle('hidden', sec.id !== 'tarifas');
+          });
+        } else {
+          document.body.classList.remove('tariffs-only-view');
+          document.querySelectorAll('[data-menu-section]').forEach((sec) => {
+            sec.classList.toggle('hidden', sec.id !== sectionId);
+          });
+        }
+
+        target.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      function openInfoPanel(topicKey) {
+        const data = INFO_PANELS_DATA[topicKey];
+        const panel = document.getElementById('infoPanelSection');
+        if (!data || !panel) return;
+
+        document.body.classList.remove('tariffs-only-view');
+        document.getElementById('infoPanelTag').textContent = data.tag;
+        document.getElementById('infoPanelTitle').textContent = data.title;
+        document.getElementById('infoPanelLead').textContent = data.lead;
+        document.getElementById('infoPanelCtaText').textContent = data.ctaText;
+
+        const pointsEl = document.getElementById('infoPanelPoints');
+        if (pointsEl) {
+          pointsEl.innerHTML = data.points.map((pt) => `
+            <div class="p-4 rounded-2xl bg-[#f4f5f7] border border-piedra-200">
+              <h4 class="font-bold text-oliva-900 text-sm">${escapeHtml(pt.heading)}</h4>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${escapeHtml(pt.text)}</p>
+            </div>
+          `).join('');
+        }
+
+        const actionBtn = document.getElementById('infoPanelActionBtn');
+        if (actionBtn) {
+          actionBtn.onclick = () => openContactModal('llamada', data.title);
+        }
+
+        panel.classList.remove('hidden');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function closeInfoPanel() {
+        document.getElementById('infoPanelSection')?.classList.add('hidden');
+      }
+      window.closeInfoPanel = closeInfoPanel;
+
+      function renderRates(category) {
+        const cat = RATES_DATA[category] ? category : 'solo-fibra';
+        activeCategory = cat;
+        const plans = RATES_DATA[cat] || [];
+        const grid = document.getElementById('ratesGrid');
+
+        document.querySelectorAll('.rate-tab').forEach((tab) => {
+          const tabCat = tab.getAttribute('data-category') || tab.getAttribute('data-cat');
+          const selected = tabCat === cat;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.className = selected
+            ? 'rate-tab px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold bg-oliva-900 text-white shadow-sm transition-all cursor-pointer'
+            : 'rate-tab px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:text-oliva-900 transition-all cursor-pointer';
+        });
+
+        if (!grid) return;
+
+        const titleEl = document.getElementById('ratesTitle');
+        if (titleEl) titleEl.textContent = plans[0]?.categoryLabel || 'Tarifas';
+
+        grid.innerHTML = plans.map((plan, idx) => {
+          const features = Array.isArray(plan.features) ? plan.features.slice(0, 4) : [];
+          return `
+            <article style="animation-delay: ${idx * 55}ms" class="animate-card-enter rounded-3xl p-6 sm:p-7 bg-white border border-piedra-200 shadow-editorial hover:shadow-elevated flex flex-col justify-between transition-all" plan-card-lift>
+              <div>
+                <h3 class="text-xl font-extrabold text-oliva-900">${escapeHtml(plan.name)}</h3>
+
+                <div class="mt-4 pb-4 border-b border-piedra-100 flex items-baseline gap-1.5">
+                  <span class="text-3xl sm:text-4xl font-black text-oliva-900 tracking-tight">${escapeHtml(plan.price)}</span>
+                  <span class="text-xs sm:text-sm text-slate-500 font-medium">${escapeHtml(plan.billingNote || '/mes IVA incl.')}</span>
+                </div>
+
+                <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-slate-700">
+                  ${features.map((feat) => `
+                    <li class="flex items-start gap-2">
+                      <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-esmeralda-500 shrink-0"></span>
+                      <span>${escapeHtml(feat)}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+
+              <div class="mt-6 space-y-3">
+                <p class="text-xs sm:text-sm font-medium italic text-oliva-800 leading-relaxed">
+                  ${escapeHtml(plan.hirePhrase)}
+                </p>
+                <button
+                  type="button"
+                  data-hire-plan="${escapeHtml(plan.name)}"
+                  data-hire-category="${escapeHtml(plan.categoryLabel || cat)}"
+                  data-hire-price="${escapeHtml(plan.price)}${escapeHtml(plan.billingNote || '/mes IVA incl.')}"
+                  class="w-full py-3.5 px-4 rounded-xl bg-oliva-900 hover:bg-oliva-800 text-white font-bold text-sm transition-all cursor-pointer"
+                >
+                  ¡LO QUIERO!
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderPromoBanner() {
+        const stack = document.getElementById('promoStack');
+        const dotsEl = document.getElementById('promoDots');
+        const banner = document.getElementById('promoBanner');
+        if (!stack || !dotsEl || !banner) return;
+
+        const FEATURED = [
+          { id: 'fm-1000-ilimitados', tag: 'Pack estrella' },
+          { id: 'sm-80', tag: 'Móvil desde' },
+          { id: 'sf-1gb', tag: 'Fibra 1 Gbps' },
+          { id: 'comp-2-120', tag: 'Compartida' },
+          { id: 'tv-total', tag: 'TV completa' }
+        ];
+        const all = Object.values(RATES_DATA).flat();
+        const slides = FEATURED
+          .map((f) => ({ plan: all.find((p) => p.id === f.id), tag: f.tag }))
+          .filter((x) => x.plan);
+        if (!slides.length) { banner.classList.add('hidden'); return; }
+
+        stack.innerHTML = slides.map(({ plan, tag }, i) => {
+          const feats = (plan.features || []).slice(0, 2);
+          return `
+            <div class="promo-slide ${i === 0 ? 'is-active' : ''} px-6 sm:px-10 pt-7 pb-16 sm:pb-14 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5" aria-hidden="${i === 0 ? 'false' : 'true'}">
+              <div class="min-w-0">
+                <span class="inline-block px-3 py-1 rounded-full bg-esmeralda-500 text-oliva-900 text-xs font-extrabold uppercase tracking-wide">${escapeHtml(tag)}</span>
+                <h2 class="mt-3 text-xl sm:text-3xl font-black tracking-tight">${escapeHtml(plan.name)}</h2>
+                <ul class="mt-3 space-y-1 text-sm text-white/80">
+                  ${feats.map((f) => `<li class="flex items-start gap-2"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-esmeralda-400 shrink-0"></span><span>${escapeHtml(f)}</span></li>`).join('')}
+                </ul>
+              </div>
+              <div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-4 shrink-0">
+                <div class="sm:text-right">
+                  <span class="text-4xl sm:text-5xl font-black tracking-tight text-esmeralda-400">${escapeHtml(plan.price)}</span>
+                  <span class="block text-xs text-white/70 font-medium">${escapeHtml(plan.billingNote || '/mes IVA incl.')}</span>
+                </div>
+                <button type="button"
+                  data-hire-plan="${escapeHtml(plan.name)}"
+                  data-hire-category="${escapeHtml(plan.categoryLabel || '')}"
+                  data-hire-price="${escapeHtml(plan.price)}${escapeHtml(plan.billingNote || '/mes IVA incl.')}"
+                  class="px-6 py-3 rounded-xl bg-esmeralda-500 hover:bg-esmeralda-400 text-oliva-900 font-extrabold text-sm transition-colors cursor-pointer">
+                  ¡LO QUIERO!
+                </button>
+              </div>
+            </div>`;
+        }).join('');
+
+        dotsEl.innerHTML = slides.map((_, i) =>
+          `<button type="button" data-promo-dot="${i}" aria-label="Ir a la tarifa ${i + 1}" class="h-2 rounded-full transition-all cursor-pointer ${i === 0 ? 'w-6 bg-esmeralda-500' : 'w-2 bg-white/40'}"></button>`
+        ).join('');
+
+        const slideEls = stack.querySelectorAll('.promo-slide');
+        const dotEls = dotsEl.querySelectorAll('[data-promo-dot]');
+        let current = 0;
+        let timer = null;
+
+        function goTo(n) {
+          current = (n + slides.length) % slides.length;
+          slideEls.forEach((el, i) => {
+            el.classList.toggle('is-active', i === current);
+            el.setAttribute('aria-hidden', String(i !== current));
+          });
+          dotEls.forEach((d, i) => {
+            d.className = 'h-2 rounded-full transition-all cursor-pointer ' + (i === current ? 'w-6 bg-esmeralda-500' : 'w-2 bg-white/40');
+          });
+        }
+        function stop() { if (timer) { clearInterval(timer); timer = null; } }
+        function start() {
+          stop();
+          timer = setInterval(() => goTo(current + 1), 5000);
+        }
+
+        document.getElementById('promoPrev')?.addEventListener('click', () => { goTo(current - 1); start(); });
+        document.getElementById('promoNext')?.addEventListener('click', () => { goTo(current + 1); start(); });
+        dotEls.forEach((d) => d.addEventListener('click', () => { goTo(Number(d.getAttribute('data-promo-dot'))); start(); }));
+        // Pausa solo con ratón real (en móvil/táctil nunca se detiene)
+        if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+          banner.addEventListener('mouseenter', stop);
+          banner.addEventListener('mouseleave', start);
+        }
+        start();
+      }
+
+      function renderFaq() {
+        const container = document.getElementById('faqList');
+        if (!container) return;
+        container.innerHTML = FAQ_DATA.map((item, idx) => {
+          const open = idx === 0;
+          return `
+            <div class="accordion-item ${open ? 'is-open' : ''} rounded-2xl bg-white border border-piedra-200 shadow-editorial overflow-hidden">
+              <button type="button" data-faq-toggle aria-expanded="${open}" class="w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 hover:bg-[#f4f5f7]/70 transition-colors cursor-pointer">
+                <span class="font-bold text-oliva-900 text-sm sm:text-base pointer-events-none">${escapeHtml(item.question)}</span>
+                <span class="w-8 h-8 rounded-xl bg-piedra-100 text-oliva-900 flex items-center justify-center shrink-0 pointer-events-none">
+                  <svg class="accordion-chevron w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                </span>
+              </button>
+              <div class="accordion-collapse">
+                <div class="accordion-inner">
+                  <div class="px-5 sm:px-6 pb-5 pt-1 text-sm text-slate-600 leading-relaxed border-t border-piedra-100">
+                    ${escapeHtml(item.answer)}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function closeAllModals() {
+        ['hireModal', 'legalNoticeModal', 'cookiePolicyModal', 'privacyPolicyModal'].forEach((id) => {
+          document.getElementById(id)?.classList.add('hidden');
+        });
+        syncBodyScrollLock();
+      }
+
+      function openModalById(modalId) {
+        closeAllModals();
+        closeMobileMenu();
+        closeAllDropdowns();
+        const modal = document.getElementById(modalId);
+        if (!modal) return;
+        if (modal.parentElement !== document.body) document.body.appendChild(modal);
+        modal.classList.remove('hidden');
+        syncBodyScrollLock();
+      }
+
+      function selectPlanInForm(planName, priceText, categoryLabel) {
+        const selectEl = document.getElementById('leadPlanSelect');
+        if (!selectEl) return;
+        const normalizedTarget = `${planName || ''} (${priceText || ''})`.trim();
+        const options = Array.from(selectEl.options);
+        const match =
+          options.find((opt) => planName && opt.value.toLowerCase().includes(planName.toLowerCase())) ||
+          options.find((opt) => categoryLabel && opt.parentElement?.label?.toLowerCase() === categoryLabel.toLowerCase());
+
+        if (match) {
+          selectEl.value = match.value;
+        } else if (planName) {
+          selectEl.value = normalizedTarget || 'Consulta de cobertura / Te llamamos gratis';
+        } else {
+          selectEl.value = '';
+        }
+      }
+
+      function resetFormToInputState() {
+        const form = document.getElementById('hireForm');
+        const success = document.getElementById('formSuccessBox');
+        const err = document.getElementById('formErrorMsg');
+        if (form) form.classList.remove('hidden');
+        if (success) success.classList.add('hidden');
+        if (err) {
+          err.textContent = '';
+          err.classList.add('hidden');
+        }
+      }
+
+      function openContactModal(mode = 'llamada', topic = null, price = '', categoryLabel = '') {
+        modalMode = mode === 'contacto' ? 'contacto' : 'llamada';
+        selectedPlan = topic ? { name: topic, price, category: categoryLabel } : null;
+
+        const form = document.getElementById('hireForm');
+        if (form) form.reset();
+        resetFormToInputState();
+        selectPlanInForm(topic, price, categoryLabel);
+
+        const badge = document.getElementById('modalBadge');
+        const title = document.getElementById('modalTitle');
+        const subtitle = document.getElementById('modalSubtitle');
+        const banner = document.getElementById('selectedPlanBanner');
+
+        if (badge) {
+          badge.textContent = price
+            ? `Contratación · ${categoryLabel || 'FibraOlé'}`
+            : (modalMode === 'contacto' ? 'Contacto directo' : 'Solicitud de llamada');
+        }
+        if (title) {
+          title.textContent = price ? 'Solicitar esta tarifa' : (modalMode === 'contacto' ? 'Habla con FibraOlé' : 'Te llamamos gratis');
+        }
+        if (subtitle) {
+          subtitle.textContent = 'Completa los datos requeridos y un asesor de FibraOlé te atenderá.';
+        }
+
+        if (banner) {
+          if (topic) {
+            document.getElementById('selectedPlanName').textContent = topic;
+            document.getElementById('selectedPlanPrice').textContent = price || 'Selección';
+            banner.classList.remove('hidden');
+          } else {
+            banner.classList.add('hidden');
+          }
+        }
+
+        openModalById('hireModal');
+        setTimeout(() => document.getElementById('leadName')?.focus(), 40);
+      }
+
+      function isValidContactValue(val) {
+        const trimmed = String(val || '').trim();
+        if (!trimmed) return false;
+        const digitsOnly = trimmed.replace(/\D/g, '');
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        return digitsOnly.length >= 9 || emailRegex.test(trimmed);
+      }
+
+      async function handleFormSubmit(e) {
+        e.preventDefault();
+        const nameEl = document.getElementById('leadName');
+        const contactEl = document.getElementById('leadPhone');
+        const planEl = document.getElementById('leadPlanSelect');
+        const commentsEl = document.getElementById('leadMessage');
+        const errEl = document.getElementById('formErrorMsg');
+
+        const name = nameEl ? nameEl.value.trim() : '';
+        const contact = contactEl ? contactEl.value.trim() : '';
+        const planValue = planEl ? planEl.value.trim() : '';
+        const comments = commentsEl ? commentsEl.value.trim() : '';
+
+        const privacyEl = document.getElementById('leadPrivacyConsent');
+        const privacyAccepted = Boolean(privacyEl && privacyEl.checked);
+
+        const missing = [];
+        if (!name || name.length < 2) missing.push('tu nombre y apellidos');
+        if (!isValidContactValue(contact)) missing.push('un teléfono válido (mínimo 9 dígitos) o correo electrónico');
+        if (!planValue) missing.push('un plan o categoría');
+        if (!privacyAccepted) missing.push('la aceptación de la Política de Privacidad');
+
+        if (missing.length > 0) {
+          if (errEl) {
+            errEl.textContent = `Por favor, revisa el formulario: indica ${missing.join(', ')}.`;
+            errEl.classList.remove('hidden');
+          }
+          if (!name || name.length < 2) nameEl?.focus();
+          else if (!isValidContactValue(contact)) contactEl?.focus();
+          else if (!planValue) planEl?.focus();
+          else privacyEl?.focus();
+          return;
+        }
+
+        if (errEl) {
+          errEl.textContent = '';
+          errEl.classList.add('hidden');
+        }
+
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        const originalBtnText = submitBtn ? submitBtn.textContent : '';
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Enviando...'; }
+
+        try {
+          if (location.protocol === 'file:') {
+            throw new Error('Abre la web desde un servidor (https://...), no haciendo doble clic en el archivo HTML.');
+          }
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 15000);
+          const res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              access_key: '21de8be3-f0b2-4f55-8900-286320075568',
+              subject: 'Nueva solicitud FibraOlé: ' + name,
+              from_name: 'Web FibraOlé',
+              Nombre: name,
+              Contacto: contact,
+              Plan: planValue,
+              Comentarios: comments || '(sin comentarios)'
+            }),
+            signal: ctrl.signal
+          });
+          clearTimeout(timer);
+          const data = await res.json().catch(() => ({}));
+          console.log('Respuesta:', res.status, data);
+          if (!res.ok || data.success === 'false' || data.success === false) {
+            throw new Error(data.message || ('Error ' + res.status));
+          }
+        } catch (err) {
+          console.error('Error enviando formulario:', err);
+          if (errEl) {
+            errEl.textContent = 'No se pudo enviar la solicitud (' + (err && err.message ? err.message : 'error de conexión') + '). Inténtalo de nuevo o llámanos directamente.';
+            errEl.classList.remove('hidden');
+            errEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          }
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = originalBtnText; }
+          return;
+        }
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = originalBtnText; }
+
+        const summaryList = document.getElementById('submittedSummaryList');
+        if (summaryList) {
+          const rows = [
+            `<div class="flex flex-col sm:flex-row sm:justify-between gap-1"><dt class="font-bold text-oliva-900">Nombre:</dt><dd class="text-slate-700 text-right">${escapeHtml(name)}</dd></div>`,
+            `<div class="flex flex-col sm:flex-row sm:justify-between gap-1"><dt class="font-bold text-oliva-900">Contacto:</dt><dd class="text-slate-700 text-right">${escapeHtml(contact)}</dd></div>`,
+            `<div class="flex flex-col sm:flex-row sm:justify-between gap-1"><dt class="font-bold text-oliva-900">Plan / Categoría:</dt><dd class="font-semibold text-oliva-900 text-right">${escapeHtml(planValue)}</dd></div>`
+          ];
+          if (comments) {
+            rows.push(`<div class="pt-2 border-t border-piedra-100"><dt class="font-bold text-oliva-900">Comentarios:</dt><dd class="text-slate-600 mt-0.5">${escapeHtml(comments)}</dd></div>`);
+          }
+          summaryList.innerHTML = rows.join('');
+        }
+
+        document.getElementById('hireForm')?.classList.add('hidden');
+        document.getElementById('selectedPlanBanner')?.classList.add('hidden');
+        document.getElementById('formSuccessBox')?.classList.remove('hidden');
+      }
+
+      function handleDocumentClick(e) {
+        const target = e.target;
+        if (!target || typeof target.closest !== 'function') return;
+
+        if (target.closest('a[href^="tel:"], a[target="_blank"]')) {
+          closeAllDropdowns();
+          closeMobileMenu();
+          return;
+        }
+
+        if (target.closest('#mobileMenuBtn, [data-mobile-menu-toggle]')) {
+          e.preventDefault();
+          const isOpen = Boolean(document.getElementById('mobileDrawer')?.classList.contains('is-open'));
+          setMobileMenuState(!isOpen);
+          return;
+        }
+
+        if (target.closest('#mobileDrawerCloseBtn') || target.id === 'mobileDrawerBackdrop') {
+          e.preventDefault();
+          closeMobileMenu();
+          return;
+        }
+
+        const mobileSecBtn = target.closest('[data-mobile-sec-btn]');
+        if (mobileSecBtn) {
+          e.preventDefault();
+          const sec = mobileSecBtn.closest('.mobile-sec');
+          const body = sec?.querySelector('.mobile-sec-body');
+          const icon = mobileSecBtn.querySelector('svg');
+          if (body) {
+            const willOpen = body.classList.contains('hidden');
+            body.classList.toggle('hidden', !willOpen);
+            mobileSecBtn.setAttribute('aria-expanded', String(willOpen));
+            if (icon) icon.classList.toggle('rotate-180', willOpen);
+          }
+          return;
+        }
+
+        const submenuBtn = target.closest('[data-submenu-toggle]');
+        if (submenuBtn) {
+          e.preventDefault();
+          const panel = submenuBtn.closest('.submenu-group')?.querySelector('[data-submenu-panel]');
+          if (panel) {
+            const willOpen = panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', !willOpen);
+            submenuBtn.setAttribute('aria-expanded', String(willOpen));
+            submenuBtn.querySelector('svg')?.classList.toggle('rotate-180', willOpen);
+          }
+          return;
+        }
+
+        const dropdownBtn = target.closest('[data-dropdown-toggle]');
+        if (dropdownBtn) {
+          e.preventDefault();
+          const panelId = dropdownBtn.getAttribute('data-dropdown-toggle');
+          const panel = panelId ? document.getElementById(panelId) : null;
+          const willOpen = panel ? panel.classList.contains('hidden') : false;
+          closeAllDropdowns();
+          if (panel && willOpen) {
+            panel.classList.remove('hidden');
+            dropdownBtn.setAttribute('aria-expanded', 'true');
+            dropdownBtn.querySelector('svg')?.classList.add('rotate-180');
+          }
+          return;
+        }
+
+        const rateTab = target.closest('.rate-tab[data-category], .rate-tab[data-cat]');
+        if (rateTab) {
+          e.preventDefault();
+          const cat = rateTab.getAttribute('data-category') || rateTab.getAttribute('data-cat');
+          renderRates(cat);
+          return;
+        }
+
+        const hireBtn = target.closest('[data-hire-plan]');
+        if (hireBtn) {
+          e.preventDefault();
+          openContactModal(
+            'llamada',
+            hireBtn.getAttribute('data-hire-plan'),
+            hireBtn.getAttribute('data-hire-price') || '',
+            hireBtn.getAttribute('data-hire-category') || ''
+          );
+          return;
+        }
+
+        const legalTrigger = target.closest('[data-open-legal]');
+        if (legalTrigger) {
+          e.preventDefault();
+          const type = legalTrigger.getAttribute('data-open-legal');
+          const modalMap = {
+            'aviso-legal': 'legalNoticeModal',
+            'cookies': 'cookiePolicyModal',
+            'privacidad': 'privacyPolicyModal'
+          };
+          openModalById(modalMap[type] || 'legalNoticeModal');
+          return;
+        }
+
+        const closeModalBtn = target.closest('[data-close-modal]');
+        if (closeModalBtn) {
+          e.preventDefault();
+          const id = closeModalBtn.getAttribute('data-close-modal');
+          if (id) document.getElementById(id)?.classList.add('hidden');
+          syncBodyScrollLock();
+          return;
+        }
+
+        const modalTrigger = target.closest('[data-open-modal]');
+        if (modalTrigger) {
+          e.preventDefault();
+          openContactModal(
+            modalTrigger.getAttribute('data-open-modal') || 'llamada',
+            modalTrigger.getAttribute('data-modal-topic') || null
+          );
+          return;
+        }
+
+        const infoTrigger = target.closest('[data-open-info], [data-mobile-info]');
+        if (infoTrigger) {
+          e.preventDefault();
+          const key = infoTrigger.getAttribute('data-open-info') || infoTrigger.getAttribute('data-mobile-info');
+          closeMobileMenu();
+          closeAllDropdowns();
+          if (key) openInfoPanel(key);
+          return;
+        }
+
+        const tabJump = target.closest('[data-tab-jump]');
+        if (tabJump) {
+          e.preventDefault();
+          const cat = tabJump.getAttribute('data-tab-jump') || tabJump.getAttribute('data-cat');
+          closeMobileMenu();
+          closeAllDropdowns();
+          if (cat) renderRates(cat);
+          showSectionView('tarifas');
+          return;
+        }
+
+        const faqBtn = target.closest('[data-faq-toggle]');
+        if (faqBtn) {
+          e.preventDefault();
+          const item = faqBtn.closest('.accordion-item');
+          if (item) {
+            const willOpen = !item.classList.contains('is-open');
+            item.classList.toggle('is-open', willOpen);
+            faqBtn.setAttribute('aria-expanded', String(willOpen));
+          }
+          return;
+        }
+
+        const hashLink = target.closest('a[href^="#"]');
+        if (hashLink) {
+          const href = hashLink.getAttribute('href');
+          if (href && href.length > 1) {
+            e.preventDefault();
+            closeMobileMenu();
+            closeAllDropdowns();
+            const id = href.slice(1);
+            if (id === 'inicio' || id === 'top') {
+              showHomeView();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (id === 'tarifas' || id === 'ventajas' || id === 'faq') {
+              showSectionView(id);
+            } else {
+              document.body.classList.remove('tariffs-only-view');
+              document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            return;
+          }
+        }
+
+        if (['hireModal', 'legalNoticeModal', 'cookiePolicyModal', 'privacyPolicyModal'].includes(target.id)) {
+          target.classList.add('hidden');
+          syncBodyScrollLock();
+          return;
+        }
+
+        if (!target.closest('.nav-dropdown')) {
+          closeAllDropdowns();
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        try {
+          renderRates(activeCategory);
+          renderPromoBanner();
+          renderFaq();
+          setMobileMenuState(false);
+
+          const phraseEl = document.getElementById('heroRotatingPhrase');
+          if (phraseEl) {
+            const phrases = ['tu hogar.', 'tu ritmo.', 'tu negocio.'];
+            let idx = 0;
+            setInterval(() => {
+              phraseEl.classList.add('opacity-0');
+              setTimeout(() => {
+                idx = (idx + 1) % phrases.length;
+                phraseEl.textContent = phrases[idx];
+                phraseEl.classList.remove('opacity-0');
+              }, 200);
+            }, 3600);
+          }
+
+          document.addEventListener('click', handleDocumentClick, true);
+
+          document.getElementById('closeModalBtn')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('hireModal')?.classList.add('hidden');
+            syncBodyScrollLock();
+          });
+          document.getElementById('closeLegalModalBtn')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('legalNoticeModal')?.classList.add('hidden');
+            syncBodyScrollLock();
+          });
+          document.getElementById('closeCookieModalBtn')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('cookiePolicyModal')?.classList.add('hidden');
+            syncBodyScrollLock();
+          });
+          document.getElementById('closePrivacyModalBtn')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('privacyPolicyModal')?.classList.add('hidden');
+            syncBodyScrollLock();
+          });
+
+          document.getElementById('sendAnotherRequestBtn')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            const currentPlan = selectedPlan;
+            document.getElementById('hireForm')?.reset();
+            resetFormToInputState();
+            if (currentPlan) {
+              selectPlanInForm(currentPlan.name, currentPlan.price, currentPlan.category);
+              document.getElementById('selectedPlanBanner')?.classList.remove('hidden');
+            }
+            document.getElementById('leadName')?.focus();
+          });
+
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+              closeAllModals();
+              closeAllDropdowns();
+              closeMobileMenu();
+            }
+          });
+
+          window.addEventListener('resize', () => {
+            if (window.innerWidth >= 1024) closeMobileMenu();
+          });
+
+          document.getElementById('hireForm')?.addEventListener('submit', handleFormSubmit);
+
+          // Comprobador de cobertura de fibra (solo en las 6 localidades indicadas)
+          const COVERAGE_TOWNS = [
+            { name: 'Alcalá la Real', keys: ['alcala la real', 'alcala'] },
+            { name: 'Charilla', keys: ['charilla'] },
+            { name: 'Castillo de Locubín', keys: ['castillo de locubin', 'castillo'] },
+            { name: 'Fuensanta de Martos', keys: ['fuensanta de martos', 'fuensanta'] },
+            { name: 'Almedinilla', keys: ['almedinilla'] },
+            { name: 'Ventas del Carrizal', keys: ['ventas de carrizal', 'ventas del carrizal', 'carrizal'] }
+          ];
+
+          function normalizeTownText(str) {
+            return String(str || '')
+              .toLowerCase()
+              .normalize('NFD')
+              .replace(/[̀-ͯ]/g, '')
+              .replace(/\s+/g, ' ')
+              .trim();
+          }
+
+          document.getElementById('coverageForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = document.getElementById('coverageInput');
+            const resultEl = document.getElementById('coverageResult');
+            if (!input || !resultEl) return;
+
+            const raw = input.value.trim();
+            const norm = normalizeTownText(raw);
+
+            if (!norm) {
+              resultEl.className = 'rounded-2xl p-4 text-xs sm:text-sm border bg-amber-50 border-amber-200 text-amber-900';
+              resultEl.innerHTML = 'Por favor, escribe una localidad para comprobar la cobertura.';
+              input.focus();
+              return;
+            }
+
+            const matched = COVERAGE_TOWNS.find((t) =>
+              t.keys.some((k) => norm === k || norm.includes(k))
+            );
+
+            if (matched) {
+              resultEl.className = 'rounded-2xl p-4 text-xs sm:text-sm border bg-emerald-50 border-emerald-200 text-emerald-900 space-y-2.5';
+              resultEl.innerHTML = `
+                <div class="font-bold">¡Sí tenemos servicio en ${escapeHtml(matched.name)}!</div>
+                <p class="text-emerald-800">Puedes contratar fibra simétrica, móvil y packs combinados. Déjanos tus datos y revisamos tu portal.</p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button type="button" data-open-modal="llamada" data-modal-topic="Cobertura fibra en ${escapeHtml(matched.name)}" class="px-4 py-2 rounded-xl bg-oliva-900 hover:bg-oliva-800 text-white font-bold text-xs cursor-pointer">
+                    Solicitar alta en ${escapeHtml(matched.name)}
+                  </button>
+                  <a href="#tarifas" data-tab-jump="solo-fibra" class="px-4 py-2 rounded-xl bg-white hover:bg-piedra-100 text-oliva-900 border border-piedra-200 font-semibold text-xs">
+                    Ver tarifas
+                  </a>
+                </div>
+              `;
+            } else {
+              resultEl.className = 'rounded-2xl p-4 text-xs sm:text-sm border bg-red-50 border-red-200 text-red-900 space-y-1.5';
+              resultEl.innerHTML = `
+                <div class="font-bold">De momento no damos servicio en "${escapeHtml(raw)}".</div>
+                <p class="text-red-800">Actualmente solo damos cobertura en: <strong>Alcalá la Real, Charilla, Castillo de Locubín, Fuensanta de Martos, Almedinilla y Ventas de Carrizal</strong>.</p>
+              `;
+            }
+          });
+        } catch (err) {
+          console.error('Error inicializando FibraOlé:', err);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
