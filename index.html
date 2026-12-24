@@ -571,19 +571,7 @@
 
       </div>
     </div>
-    <div aria-hidden="true" class="w-full overflow-hidden pointer-events-none select-none bg-transparent">
-      <svg class="w-full h-3.5 block" viewBox="0 0 1200 18" preserveAspectRatio="none" fill="none">
-        <path d="M0 2 Q 75 13, 150 2 T 300 2 T 450 2 T 600 2 T 750 2 T 900 2 T 1050 2 T 1200 2" stroke="#cbd5e1" stroke-width="1.2" />
-        <circle class="xmas-bulb" cx="75" cy="9" r="3.2" fill="#dc2626" />
-        <circle class="xmas-bulb xmas-bulb-delay-1" cx="225" cy="9" r="3.2" fill="#16a34a" />
-        <circle class="xmas-bulb xmas-bulb-delay-2" cx="375" cy="9" r="3.2" fill="#f59e0b" />
-        <circle class="xmas-bulb xmas-bulb-delay-3" cx="525" cy="9" r="3.2" fill="#dc2626" />
-        <circle class="xmas-bulb" cx="675" cy="9" r="3.2" fill="#16a34a" />
-        <circle class="xmas-bulb xmas-bulb-delay-1" cx="825" cy="9" r="3.2" fill="#f59e0b" />
-        <circle class="xmas-bulb xmas-bulb-delay-2" cx="975" cy="9" r="3.2" fill="#dc2626" />
-        <circle class="xmas-bulb xmas-bulb-delay-3" cx="1125" cy="9" r="3.2" fill="#16a34a" />
-      </svg>
-    </div>
+    <div id="guirnalda" aria-hidden="true" style="pointer-events:none"></div>
   </header>
 
   <!-- Botón flotante para abrir el menú móvil cuando la cabecera está oculta en tariffs-only-view -->
@@ -751,10 +739,7 @@
 
           <div class="lg:col-span-7 space-y-6 animate-card-enter">
             <h1 class="text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-oliva-900 leading-[1.08]">
-              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-oliva-900 bg-white border border-piedra-200 px-3 py-1 rounded-full mb-3 align-middle shadow-2xs">
-                <span>🎄</span>
-                <span>FibraOlé en Navidad</span>
-              </span><br />
+              <span id="insignia" hidden class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-oliva-900 bg-white border border-piedra-200 px-3 py-1 rounded-full mb-3 align-middle shadow-2xs"></span>
               Tu fibra y móvil <span class="text-esmeralda-600">rápidos, claros</span> y hechos para
               <span id="heroRotatingPhrase" class="underline decoration-esmeralda-500 decoration-4 underline-offset-4 transition-opacity duration-300">tu hogar.</span>
             </h1>
@@ -1833,36 +1818,96 @@
         ]
       };
 
-            const TEMAS = {
-        navidad: ['#b91c1c', '❄', '¡Feliz Navidad!'],
-        verano: ['#0284c7', '☀', '¡Feliz verano!'],
-        invierno: ['#1e40af', '❅', 'Ofertas de invierno'],
-        otono: ['#b45309', '🍂', 'Ofertas de otoño'],
-        primavera: ['#15803d', '🌸', 'Ofertas de primavera']
+            // color, fondo, adorno de la guirnalda, partículas, movimiento, frase
+      const TEMAS = {
+        navidad: ['#b91c1c', '#fbf3f2', 'bombillas', '❄', 'cae', '¡Feliz Navidad!', '🎄 FibraOlé en Navidad'],
+        invierno: ['#1e40af', '#eef4fc', '❅❄', '❅', 'cae', 'Ofertas de invierno', '⛄ Invierno conectado'],
+        verano: ['#0369a1', '#fff8e6', '☀️🏖️🍉🌴', '🫧', 'sube', '¡Feliz verano!', '☀️ Verano FibraOlé'],
+        otono: ['#b45309', '#fbf4ea', '🍁🍂🌰', '🍂', 'mece', 'Ofertas de otoño', '🍁 Otoño FibraOlé'],
+        primavera: ['#15803d', '#f2faf1', '🌸🌿🌼', '🌸', 'mece', 'Ofertas de primavera', '🌷 Primavera FibraOlé'],
+        halloween: ['#6d28d9', '#f4effc', '🎃🕸️🦇', '🦇', 'vuela', '¡Ofertas de miedo!', '🎃 Halloween FibraOlé'],
+        valentin: ['#be185d', '#fdf0f6', '❤️💕', '❤️', 'sube', 'Conecta con quien quieres', '💘 San Valentín'],
+        blackfriday: ['#111111', '#f1f1f1', '🏷️⚡', '⚡', 'late', 'Black Friday', '🏷️ Black Friday'],
+        feria: ['#c2410c', '#fff5ee', 'banderines', '🎊', 'mece', '¡Estamos de feria!', '💃 Feria FibraOlé']
       };
       let PROMOS = null;
 
+      function guirnalda(adorno, color) {
+        const colores = ['#dc2626', '#16a34a', '#f59e0b', '#2563eb'];
+        let h = '';
+        if (adorno === 'bombillas' || adorno === 'banderines') {
+          for (let i = 0; i < 16; i++) {
+            const c = colores[i % 4];
+            h += adorno === 'bombillas'
+              ? `<span class="xmas-bulb xmas-bulb-delay-${i % 4}" style="width:8px;height:10px;border-radius:50%;background:${c}"></span>`
+              : `<span style="width:5%;height:16px;background:${c};clip-path:polygon(0 0,100% 0,50% 100%)"></span>`;
+          }
+        } else {
+          const iconos = Array.from(new Intl.Segmenter().segment(adorno), (x) => x.segment);
+          for (let i = 0; i < 12; i++) h += `<span style="color:${color};font-size:15px">${iconos[i % iconos.length]}</span>`;
+        }
+        const g = document.getElementById('guirnalda');
+        g.style.cssText = `display:flex;justify-content:space-around;align-items:flex-start;overflow:hidden;border-top:1px solid ${color};padding-bottom:2px;pointer-events:none`;
+        g.innerHTML = h;
+      }
+
       function aplicarTema(tema, aviso) {
         const t = TEMAS[tema];
-        const texto = aviso && aviso.activo && aviso.texto ? aviso.texto : (t ? t[2] : '');
+        const texto = aviso && aviso.activo && aviso.texto ? aviso.texto : (t ? t[5] : '');
         if (texto) {
           const barra = document.createElement('div');
-          barra.textContent = t ? `${t[1]}  ${texto}  ${t[1]}` : texto;
+          barra.textContent = texto;
           barra.style.cssText = `background:${t ? t[0] : '#090833'};color:#fff;text-align:center;font-weight:700;padding:8px 12px;font-size:14px`;
           document.body.prepend(barra);
         }
         if (!t) return;
-        document.getElementById('top').style.borderBottom = `4px solid ${t[0]}`;
+        const [color, fondo, adorno, pieza, mov, , lema] = t;
+        guirnalda(adorno, color);
+        document.getElementById('inicio').style.backgroundColor = fondo;
+        const ins = document.getElementById('insignia');
+        ins.textContent = lema; ins.hidden = false; ins.style.borderColor = color;
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        for (let i = 0; i < 18; i++) {
+        const RUTAS = {
+          cae: ['-30px', [{ transform: 'translateY(0)' }, { transform: 'translateY(110vh) rotate(360deg)' }]],
+          mece: ['-30px', [{ transform: 'translate(0,0)' }, { transform: 'translate(40px,55vh) rotate(160deg)' }, { transform: 'translate(-30px,110vh) rotate(320deg)' }]],
+          sube: ['100%', [{ transform: 'translateY(0)' }, { transform: 'translate(20px,-115vh)' }]],
+          vuela: ['30%', [{ transform: 'translate(-100vw,0)' }, { transform: 'translate(0,-60px)' }, { transform: 'translate(100vw,40px)' }]],
+          late: ['40%', [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 0.7, transform: 'scale(1.4)' }, { opacity: 0, transform: 'scale(.4)' }]]
+        };
+        const [arriba, pasos] = RUTAS[mov];
+        for (let i = 0; i < (mov === 'vuela' ? 5 : 14); i++) {
           const c = document.createElement('span');
-          c.textContent = t[1];
+          c.textContent = pieza;
           c.setAttribute('aria-hidden', 'true');
-          c.style.cssText = `position:fixed;top:-30px;left:${Math.random() * 98}%;color:${t[0]};pointer-events:none;z-index:60;opacity:.6`;
+          c.style.cssText = `position:fixed;top:${mov === 'late' || mov === 'vuela' ? 10 + Math.random() * 75 + '%' : arriba};left:${Math.random() * 92}%;color:${color};pointer-events:none;z-index:60;opacity:.55`;
           document.body.appendChild(c);
-          c.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(110vh) rotate(360deg)' }],
-            { duration: 8000 + Math.random() * 8000, delay: Math.random() * 6000, iterations: Infinity });
+          c.animate(pasos, { duration: 7000 + Math.random() * 8000, delay: Math.random() * 6000, iterations: Infinity, fill: 'backwards' });
         }
+      }
+
+      const EMPRESA = {"registro": "[Pendiente de completar: tomo, folio, hoja e inscripción en el Registro Mercantil de Jaén]", "razon": "RUEDA SISTEMAS, S.L.", "nif": "B23565849", "domicilio": "AVDA. DE EUROPA, 2 BAJO – 23680 ALCALÁ LA REAL (Jaén)", "email": "info@insytec.es", "telefono": "953 584 344", "incidencias": "694 498 620", "tel_castillo": "681 671 156", "dir_castillo": "C/Veracruz 32", "tel_fuensanta": "953 059 797", "dir_fuensanta": "C/Real 32", "dir_almedinilla": "C/Cerrillo 17", "dir_alcala": "Avda. Europa 2"};
+
+      function aplicarEmpresa(datos) {
+        const limpio = (t) => String(t).replace(/\s/g, '');
+        const pares = [];
+        Object.entries(EMPRESA).forEach(([k, viejo]) => {
+          const nuevo = ((datos || {})[k] || '').trim();
+          if (!nuevo || nuevo === viejo) return;
+          pares.push([viejo, nuevo]);
+          if (/^(tel|incid)/.test(k)) pares.push([limpio(viejo), limpio(nuevo)]);
+          if (k.startsWith('dir_')) pares.push([encodeURIComponent(viejo).replace(/%20/g, '+'), encodeURIComponent(nuevo).replace(/%20/g, '+')]);
+        });
+        if (!pares.length) return;
+        const cambiar = (t) => pares.reduce((r, [a, b]) => r.split(a).join(b), t);
+        const recorrer = (nodo) => {
+          if (nodo.nodeType === 3) { const t = cambiar(nodo.nodeValue); if (t !== nodo.nodeValue) nodo.nodeValue = t; return; }
+          if (nodo.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(nodo.tagName)) return;
+          const h = nodo.getAttribute('href');
+          if (h && cambiar(h) !== h) nodo.setAttribute('href', cambiar(h));
+          nodo.childNodes.forEach(recorrer);
+        };
+        recorrer(document.body);
+        new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach(recorrer))).observe(document.body, { childList: true, subtree: true });
       }
 
       async function cargarDatos() {
@@ -1886,6 +1931,7 @@
             select.appendChild(g);
           });
           aplicarTema(d.tema, d.aviso);
+          aplicarEmpresa(d.empresa);
         } catch (e) { /* sin datos.json se muestran las tarifas originales */ }
       }
 

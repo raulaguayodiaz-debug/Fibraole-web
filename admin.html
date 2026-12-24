@@ -32,22 +32,25 @@ button{min-height:48px}main>button.ancho{border:1px dashed #b7bcc8}label{font-si
 .fila{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:#fff;border:1px solid var(--l);margin-bottom:8px;font-weight:400}
 .fila small{color:var(--g)}
 nav svg{display:block;margin:0 auto 2px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media(min-width:900px){header{margin-left:220px}main{padding-left:236px;max-width:896px}#barra{left:220px}
-nav{position:fixed;top:0;bottom:0;left:0;width:220px;margin:0;padding:72px 12px;display:flex;flex-direction:column;background:var(--n);color:#fff;z-index:3}
-nav button{display:flex;align-items:center;gap:12px;font-size:15px;padding:0 14px;background:transparent}nav svg{margin:0}nav [aria-current=true]{background:var(--a);color:var(--n)}}
+.logo{display:inline-block;font-weight:900;letter-spacing:-.045em;line-height:1;font-size:46px}.logo svg{display:block;width:62px;margin:2px 0 0 44%;color:var(--a)}
+header{display:block;padding:12px 10px 8px;background:#fff;color:var(--n);border-bottom:1px solid var(--l)}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:640px;margin:auto}#salir{background:var(--n);color:#fff}
+nav{grid-template-columns:repeat(6,1fr);max-width:640px;margin:10px auto 0;gap:2px}nav button{font-size:11px;white-space:nowrap}
+main{padding-bottom:120px}#login .logo{font-size:58px}#login .logo svg{width:80px}
 </style></head><body>
-<div id="login"><h1>Fibra<b>Olé</b></h1><p>Panel de administración</p>
+<div id="login"><span class="logo">fibraolé<svg viewBox="0 0 44 12" fill="none" aria-hidden="true"><path d="M3 2.5C12.5 9.5 31.5 9.5 41 2.5" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" /></svg></span><p>Panel de administración</p>
 <form id="entrar"><label>Clave<input type="password" id="clave" required autocomplete="current-password"></label><button class="prim ancho">Entrar</button></form><p id="msg" role="status"></p></div>
 <div id="panel" hidden>
-<header><span>Fibra<b>Olé</b></span><a href="/" target="_blank">Ver web</a><button onclick="location.reload()">Salir</button></header>
+<header><div class="cab"><span class="logo">fibraolé<svg viewBox="0 0 44 12" fill="none" aria-hidden="true"><path d="M3 2.5C12.5 9.5 31.5 9.5 41 2.5" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" /></svg></span><button id="salir">Salir ➜</button></div><nav id="menu"></nav></header>
 <main id="vista"></main>
-<div id="barra"><p id="msg2" role="status"></p><button class="prim ancho" id="guardar">Guardar cambios</button><nav id="menu"></nav></div>
+<div id="barra"><p id="msg2" role="status"></p><button class="prim ancho" id="guardar">Guardar cambios</button></div>
 </div>
 <script>
 const API = 'https://fibraole-api-672f.raulaguayodiaz.workers.dev';
 const $ = (id) => document.getElementById(id);
-const TEMAS = [['normal','Normal','#090833','◼'],['navidad','Navidad','#b91c1c','❄'],['verano','Verano','#0284c7','☀'],['invierno','Invierno','#1e40af','❅'],['otono','Otoño','#b45309','🍂'],['primavera','Primavera','#15803d','🌸']];
-const MENUS = [['inicio','M3 11l9-8 9 8v10h-6v-6H9v6H3z','Inicio'],['aspecto','M12 3a9 9 0 100 18c2 0 1-3 3-3h3a3 3 0 003-3c0-7-4-12-9-12zM7 11h.01M11 7h.01M16 8h.01','Aspecto'],['aviso','M3 10v4h4l9 5V5l-9 5zM19 9v6','Aviso'],['promos','M12 3l3 6 6 1-4.5 4.5 1 6.5-5.500-3-5.500 3 1-6.500L3 10l6-1z','Promos'],['tarifas','M4 6h16v12H4zM4 10h16M8 14h4','Tarifas']];
+const EMPRESA = {"registro": "[Pendiente de completar: tomo, folio, hoja e inscripción en el Registro Mercantil de Jaén]", "razon": "RUEDA SISTEMAS, S.L.", "nif": "B23565849", "domicilio": "AVDA. DE EUROPA, 2 BAJO – 23680 ALCALÁ LA REAL (Jaén)", "email": "info@insytec.es", "telefono": "953 584 344", "incidencias": "694 498 620", "tel_castillo": "681 671 156", "dir_castillo": "C/Veracruz 32", "tel_fuensanta": "953 059 797", "dir_fuensanta": "C/Real 32", "dir_almedinilla": "C/Cerrillo 17", "dir_alcala": "Avda. Europa 2"};
+const TEMAS = [['normal','Normal','#090833','◼'],['navidad','Navidad','#b91c1c','🎄'],['invierno','Invierno','#1e40af','❄'],['verano','Verano','#0369a1','☀'],['otono','Otoño','#b45309','🍂'],['primavera','Primavera','#15803d','🌸'],['halloween','Halloween','#6d28d9','🎃'],['valentin','San Valentín','#be185d','❤'],['blackfriday','Black Friday','#111111','🏷'],['feria','Feria','#c2410c','💃']];
+const MENUS = [['inicio','M3 11l9-8 9 8v10h-6v-6H9v6H3z','Inicio'],['aspecto','M12 3a9 9 0 100 18c2 0 1-3 3-3h3a3 3 0 003-3c0-7-4-12-9-12zM7 11h.01M11 7h.01M16 8h.01','Aspecto'],['aviso','M3 10v4h4l9 5V5l-9 5zM19 9v6','Aviso'],['promos','M12 3l3 6 6 1-4.5 4.5 1 6.5-5.500-3-5.500 3 1-6.500L3 10l6-1z','Promos'],['tarifas','M4 6h16v12H4zM4 10h16M8 14h4','Tarifas'],['datos','M4 21V4h10v17M14 9h6v12M7 8h4M7 12h4M7 16h4','Mis datos']];
 let D, clave, seccion = 'inicio', cat, sucio = false;
 
 function el(tag, props, padre) { const e = Object.assign(document.createElement(tag), props); padre.appendChild(e); return e; }
@@ -64,6 +67,28 @@ function borrar(p, texto, fn) {
 }
 
 const VISTAS = {
+  datos(v) {
+    D.empresa = { ...EMPRESA, ...D.empresa };
+    [['Empresa', [['razon', 'Razón social'], ['nif', 'NIF'], ['domicilio', 'Domicilio social'], ['email', 'Correo'], ['registro', 'Datos registrales (tomo, folio, hoja)']]],
+     ['Teléfonos generales', [['telefono', 'Comercial (Alcalá y Almedinilla)'], ['incidencias', 'Incidencias']]],
+     ['Tiendas', [['dir_alcala', 'Alcalá la Real: dirección'], ['dir_castillo', 'Castillo de Locubín: dirección'], ['tel_castillo', 'Castillo de Locubín: teléfono'], ['dir_almedinilla', 'Almedinilla: dirección'], ['dir_fuensanta', 'Fuensanta de Martos: dirección'], ['tel_fuensanta', 'Fuensanta de Martos: teléfono']]]
+    ].forEach(([titulo, campos]) => {
+      const c = el('div', { className: 'caja' }, v);
+      el('h3', { textContent: titulo }, c);
+      campos.forEach(([k, texto]) => campo(c, texto, D.empresa, k));
+    });
+    const c = el('div', { className: 'caja' }, v);
+    el('h3', { textContent: 'Cambiar contraseña' }, c);
+    const [actual, nueva, repetir] = ['Contraseña actual', 'Nueva (mínimo 10 caracteres)', 'Repite la nueva'].map((t) => el('input', { type: 'password' }, el('label', { textContent: t }, c)));
+    const nota = el('p', { role: 'status' }, c);
+    boton(c, 'Cambiar contraseña', 'prim ancho', async () => {
+      if (actual.value !== clave) { nota.textContent = 'La contraseña actual no es correcta.'; return; }
+      if (nueva.value.length < 10 || nueva.value !== repetir.value) { nota.textContent = 'Mínimo 10 caracteres y las dos iguales.'; return; }
+      if (await api('clave', encodeURIComponent(nueva.value), 'msg2')) {
+        clave = nueva.value; actual.value = nueva.value = repetir.value = ''; nota.textContent = 'Contraseña cambiada.';
+      } else nota.textContent = $('msg2').textContent;
+    });
+  },
   inicio(v) {
     const n = Object.values(D.tarifas).flat().length;
     [['aspecto', 'Entorno gráfico', TEMAS.find((t) => t[0] === D.tema)?.[1] || 'Normal'],
@@ -143,6 +168,7 @@ async function api(ruta, body, aviso) {
     return r.ok;
   } catch (e) { $(aviso).textContent = 'No se pudo conectar. Inténtalo de nuevo.'; return false; }
 }
+$('salir').onclick = () => location.assign('/');
 $('entrar').onsubmit = async (e) => {
   e.preventDefault(); clave = $('clave').value;
   if (!await api('entrar', undefined, 'msg')) return;
