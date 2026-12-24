@@ -792,17 +792,17 @@
                   id="coverageInput"
                   type="text"
                   list="coverageTownsList"
-                  placeholder="Escribe tu localidad (ej. Alcalá la Real, Charilla...)"
-                  aria-label="Localidad para comprobar cobertura"
+                  placeholder="Escribe tu localidad o CP (ej. Alcalá la Real, 23680...)"
+                  aria-label="Localidad o código postal para comprobar cobertura"
                   class="flex-1 px-4 py-3 rounded-xl bg-[#f4f5f7] border border-piedra-200 text-sm text-oliva-900 focus:outline-none focus:bg-white focus:border-oliva-900"
                 />
                 <datalist id="coverageTownsList">
-                  <option value="Alcalá la Real"></option>
-                  <option value="Charilla"></option>
-                  <option value="Castillo de Locubín"></option>
-                  <option value="Fuensanta de Martos"></option>
-                  <option value="Almedinilla"></option>
-                  <option value="Ventas del Carrizal"></option>
+                  <option value="Alcalá la Real (23680)"></option>
+                  <option value="Charilla (23691)"></option>
+                  <option value="Castillo de Locubín (23670)"></option>
+                  <option value="Fuensanta de Martos (23610)"></option>
+                  <option value="Almedinilla (14812)"></option>
+                  <option value="Ventas del Carrizal (23690)"></option>
                 </datalist>
                 <button
                   type="submit"
@@ -2652,12 +2652,12 @@
 
           // Comprobador de cobertura de fibra (solo en las 6 localidades indicadas)
           const COVERAGE_TOWNS = [
-            { name: 'Alcalá la Real', keys: ['alcala la real', 'alcala'] },
-            { name: 'Charilla', keys: ['charilla'] },
-            { name: 'Castillo de Locubín', keys: ['castillo de locubin', 'castillo'] },
-            { name: 'Fuensanta de Martos', keys: ['fuensanta de martos', 'fuensanta'] },
-            { name: 'Almedinilla', keys: ['almedinilla'] },
-            { name: 'Ventas del Carrizal', keys: ['ventas de carrizal', 'ventas del carrizal', 'carrizal'] }
+            { name: 'Alcalá la Real', zips: ['23680'], keys: ['alcala la real', 'alcala', '23680'] },
+            { name: 'Charilla', zips: ['23691'], keys: ['charilla', '23691'] },
+            { name: 'Castillo de Locubín', zips: ['23670'], keys: ['castillo de locubin', 'castillo', '23670'] },
+            { name: 'Fuensanta de Martos', zips: ['23610'], keys: ['fuensanta de martos', 'fuensanta', '23610'] },
+            { name: 'Almedinilla', zips: ['14812'], keys: ['almedinilla', '14812'] },
+            { name: 'Ventas del Carrizal', zips: ['23690'], keys: ['ventas de carrizal', 'ventas del carrizal', 'carrizal', '23690'] }
           ];
 
           function normalizeTownText(str) {
@@ -2677,22 +2677,27 @@
 
             const raw = input.value.trim();
             const norm = normalizeTownText(raw);
+            const digitsOnly = raw.replace(/\D/g, '');
 
             if (!norm) {
               resultEl.className = 'rounded-2xl p-4 text-xs sm:text-sm border bg-amber-50 border-amber-200 text-amber-900';
-              resultEl.innerHTML = 'Por favor, escribe una localidad para comprobar la cobertura.';
+              resultEl.innerHTML = 'Por favor, escribe una localidad o código postal para comprobar la cobertura.';
               input.focus();
               return;
             }
 
-            const matched = COVERAGE_TOWNS.find((t) =>
-              t.keys.some((k) => norm === k || norm.includes(k))
-            );
+            const matched = COVERAGE_TOWNS.find((t) => {
+              if (digitsOnly.length === 5 && Array.isArray(t.zips) && t.zips.includes(digitsOnly)) {
+                return true;
+              }
+              return t.keys.some((k) => norm === k || (isNaN(Number(k)) && norm.includes(k)));
+            });
 
             if (matched) {
+              const zipLabel = (matched.zips && matched.zips.length) ? ` (CP ${matched.zips.join(', ')})` : '';
               resultEl.className = 'rounded-2xl p-4 text-xs sm:text-sm border bg-emerald-50 border-emerald-200 text-emerald-900 space-y-2.5';
               resultEl.innerHTML = `
-                <div class="font-bold">¡Sí tenemos servicio en ${escapeHtml(matched.name)}!</div>
+                <div class="font-bold">¡Sí tenemos servicio en ${escapeHtml(matched.name)}${escapeHtml(zipLabel)}!</div>
                 <p class="text-emerald-800">Puedes contratar fibra simétrica, móvil y packs combinados. Déjanos tus datos y revisamos tu portal.</p>
                 <div class="flex flex-wrap gap-2 pt-1">
                   <button type="button" data-open-modal="llamada" data-modal-topic="Cobertura fibra en ${escapeHtml(matched.name)}" class="px-4 py-2 rounded-xl bg-oliva-900 hover:bg-oliva-800 text-white font-bold text-xs cursor-pointer">
@@ -2707,7 +2712,7 @@
               resultEl.className = 'rounded-2xl p-4 text-xs sm:text-sm border bg-red-50 border-red-200 text-red-900 space-y-1.5';
               resultEl.innerHTML = `
                 <div class="font-bold">De momento no damos servicio en "${escapeHtml(raw)}".</div>
-                <p class="text-red-800">Actualmente solo damos cobertura en: <strong>Alcalá la Real, Charilla, Castillo de Locubín, Fuensanta de Martos, Almedinilla y Ventas de Carrizal</strong>.</p>
+                <p class="text-red-800">Actualmente solo damos cobertura en: <strong>Alcalá la Real (23680), Charilla (23691), Castillo de Locubín (23670), Fuensanta de Martos (23610), Almedinilla (14812) y Ventas del Carrizal (23690)</strong>.</p>
               `;
             }
           });
