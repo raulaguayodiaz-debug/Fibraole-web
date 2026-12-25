@@ -1136,9 +1136,13 @@
       </div>
       <div class="mt-5 space-y-4 text-xs sm:text-sm leading-relaxed max-h-[68vh] overflow-y-auto pr-1">
         <p><strong class="text-oliva-900">Responsable:</strong> RUEDA SISTEMAS, S.L. (NIF: B23565849, info@insytec.es).</p>
-        <p>Este sitio utiliza principalmente recursos técnicos y almacenamiento local estrictamente necesarios para el funcionamiento de menús, pestañas de tarifas y modales.</p>
-        <p><strong class="text-oliva-900">Recursos de terceros:</strong> Se cargan hojas de estilo y tipografías externas (Tailwind CSS CDN y Google Fonts). Si en el futuro se incorporan cookies analíticas o publicitarias, se solicitará consentimiento previo mediante un panel de configuración.</p>
-        <p>Puedes eliminar o bloquear cookies desde la configuración de tu navegador (Chrome, Safari, Firefox, Edge).</p>
+        <p>Este sitio no usa cookies propias publicitarias ni de seguimiento. Utiliza el almacenamiento de tu navegador solo para funcionar:</p>
+        <p><strong class="text-oliva-900">Idioma:</strong> si eliges inglés o español, se guarda tu elección en este dispositivo hasta que borres los datos del navegador.</p>
+        <p><strong class="text-oliva-900">Panel de administración:</strong> el acceso del titular guarda temporalmente la sesión en la pestaña. No afecta a los visitantes.</p>
+        <p><strong class="text-oliva-900">Estadísticas:</strong> contamos visitas y pulsaciones en los botones de contacto como totales diarios, sin cookies ni identificar a la persona.</p>
+        <p><strong class="text-oliva-900">Verificación antispam:</strong> al abrir el formulario de opiniones puede cargarse Cloudflare Turnstile, que analiza datos técnicos del navegador para comprobar que eres una persona.</p>
+        <p><strong class="text-oliva-900">Servicios de terceros:</strong> alojamiento y protección (Cloudflare) y tipografías (Google Fonts), que reciben datos técnicos como la dirección IP.</p>
+        <p>Puedes eliminar o bloquear cookies y datos guardados desde la configuración de tu navegador (Chrome, Safari, Firefox, Edge).</p>
       </div>
       <div class="mt-6 pt-4 border-t border-piedra-200 flex justify-end">
         <button type="button" data-close-modal="cookiePolicyModal" class="px-5 py-2.5 rounded-xl bg-oliva-900 hover:bg-oliva-800 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer">
@@ -1180,6 +1184,8 @@
           <li><strong class="text-oliva-900">Base jurídica:</strong> Consentimiento del interesado (art. 6.1.a RGPD) y, en su caso, aplicación de medidas precontractuales (art. 6.1.b RGPD).</li>
           <li><strong class="text-oliva-900">Destinatarios y encargados:</strong> No se ceden datos a terceros salvo obligación legal o proveedores necesarios para la prestación (como el servicio de tramitación de formularios Web3Forms, con las garantías aplicables).</li>
           <li><strong class="text-oliva-900">Conservación:</strong> Durante el tiempo necesario para gestionar la consulta o relación comercial y los plazos legales aplicables.</li>
+          <li><strong class="text-oliva-900">Opiniones de clientes:</strong> si envías una opinión tratamos tu nombre, pueblo, valoración y texto, con tu consentimiento, para revisarla y publicarla en esta web. Las rechazadas se borran y las publicadas permanecen hasta que se retiren o lo solicites.</li>
+          <li><strong class="text-oliva-900">Estadísticas y seguridad:</strong> solo guardamos totales de visitas y clics. Cloudflare actúa como proveedor de alojamiento, almacenamiento y protección antispam, y puede tratar datos técnicos fuera del Espacio Económico Europeo con las garantías previstas en el RGPD.</li>
           <li><strong class="text-oliva-900">Derechos:</strong> Acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <strong class="text-oliva-900">info@insytec.es</strong>. También puedes reclamar ante la Agencia Española de Protección de Datos (AEPD).</li>
         </ul>
       </div>
@@ -1878,6 +1884,10 @@
                 <figcaption style="font-size:12px;font-weight:700">${esc(o.nombre)}${o.pueblo ? ' · ' + esc(o.pueblo) : ''}</figcaption></figure>`;
             }).join('') + '</div>';
           formularioOpinion(s);
+          const nota = document.createElement('p');
+          nota.textContent = 'Revisamos las opiniones antes de publicarlas para evitar spam y contenido ofensivo. No verificamos que quien las escribe sea cliente.';
+          nota.style.cssText = 'font-size:11px;color:#7b8096;margin-top:8px';
+          s.appendChild(nota);
           tiendas[0].before(s);
         }
         let num = String(d.whatsapp || '').replace(/\D/g, '');
