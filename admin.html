@@ -87,7 +87,7 @@ const VISTAS = {
       if (actual.value !== clave) { nota.textContent = 'La contraseña actual no es correcta.'; return; }
       if (nueva.value.length < 10 || nueva.value !== repetir.value) { nota.textContent = 'Mínimo 10 caracteres y las dos iguales.'; return; }
       if (await api('clave', encodeURIComponent(nueva.value), 'msg2')) {
-        clave = nueva.value; actual.value = nueva.value = repetir.value = ''; nota.textContent = 'Contraseña cambiada.';
+        clave = nueva.value; recordar(); actual.value = nueva.value = repetir.value = ''; nota.textContent = 'Contraseña cambiada.';
       } else nota.textContent = $('msg2').textContent;
     });
   },
@@ -229,13 +229,14 @@ async function api(ruta, body, aviso) {
     return r.ok;
   } catch (e) { $(aviso).textContent = 'No se pudo conectar. Inténtalo de nuevo.'; return false; }
 }
-$('salir').onclick = () => location.replace('/');
+$('salir').onclick = () => { sessionStorage.removeItem('sesion'); location.replace('/'); };
 // al abandonar la página se borra la sesión; al volver con "atrás" se pide la clave
 addEventListener('pagehide', () => { clave = D = undefined; sucio = false; $('vista').innerHTML = ''; $('entrar').reset(); $('panel').hidden = true; $('login').hidden = false; });
 addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 $('entrar').onsubmit = async (e) => {
   e.preventDefault(); clave = $('clave').value;
   if (!await api('entrar', undefined, 'msg')) return;
+  recordar();
   let r = await fetch(API + '/datos.json', { cache: 'no-store' });
   if (!r.ok) r = await fetch('datos.json', { cache: 'no-store' });
   D = await r.json();
@@ -245,5 +246,15 @@ $('guardar').onclick = async () => {
   if (await api('guardar', JSON.stringify(D), 'msg2')) { sucio = false; $('msg2').textContent = 'Cambios guardados. Pueden tardar un minuto en verse.'; }
 };
 onbeforeunload = (e) => { if (sucio) e.preventDefault(); };
+// La sesión solo se recupera al refrescar (no con «atrás») y caduca a los 30 minutos
+function recordar() { try { sessionStorage.setItem('sesion', JSON.stringify({ clave, hasta: Date.now() + 30 * 60000 })); } catch (e) {} }
+(() => {
+  try {
+    const x = JSON.parse(sessionStorage.getItem('sesion'));
+    if (x && x.hasta > Date.now() && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+      $('clave').value = x.clave; $('entrar').requestSubmit();
+    } else sessionStorage.removeItem('sesion');
+  } catch (e) {}
+})();
 </script>
 </body></html>
