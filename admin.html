@@ -35,7 +35,7 @@ nav svg{display:block;margin:0 auto 2px;width:22px;height:22px;fill:none;stroke:
 .logo{display:inline-block;font-weight:900;letter-spacing:-.045em;line-height:1;font-size:46px}.logo svg{display:block;width:62px;margin:2px 0 0 44%;color:var(--a)}
 header{display:block;padding:12px 10px 8px;background:#fff;color:var(--n);border-bottom:1px solid var(--l)}
 .cab{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:640px;margin:auto}#salir{background:var(--n);color:#fff}
-nav{grid-template-columns:repeat(6,1fr);max-width:640px;margin:10px auto 0;gap:2px}nav button{font-size:11px;white-space:nowrap}
+nav{grid-template-columns:repeat(4,1fr);max-width:640px;margin:10px auto 0;gap:2px}nav button{font-size:11px;white-space:nowrap}
 main{padding-bottom:120px}#login .logo{font-size:58px}#login .logo svg{width:80px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 4px;text-align:right;border-bottom:1px solid var(--l)}td:first-child,th:first-child{text-align:left}
 .barras{display:flex;align-items:flex-end;gap:3px}.barras div{flex:1;display:flex;flex-direction:column;align-items:center}.barras i{width:100%;min-height:2px;background:var(--a);border-radius:3px 3px 0 0}.barras small{font-size:10px}
@@ -50,9 +50,10 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 4px;t
 <script>
 const API = 'https://fibraole-api-672f.raulaguayodiaz.workers.dev';
 const $ = (id) => document.getElementById(id);
+const FAQ = [{"question": "¿Cómo sé si llega la fibra o WIMAX a mi domicilio?", "answer": "Puedes llamarnos gratis al 953 584 344, visitar cualquiera de nuestras tiendas o solicitar una llamada desde la web para revisar tu dirección."}, {"question": "¿Las tarifas de móvil y compartida tienen cobertura Orange?", "answer": "Sí, nuestras tarifas móviles, de Fibra + Móvil y compartidas cuentan con cobertura Orange."}, {"question": "¿Los precios mostrados incluyen IVA?", "answer": "Sí, todas las cuotas de Solo Fibra, Solo Móvil, Fibra + Móvil, Compartida, WIMAX y TV se muestran con IVA incluido."}, {"question": "¿Qué incluye la categoría TV?", "answer": "Ofrecemos opciones de televisión con canales en HD, acceso multipantalla y funciones de control de directo y contenidos bajo demanda."}];
 const EMPRESA = {"registro": "[Pendiente de completar: tomo, folio, hoja e inscripción en el Registro Mercantil de Jaén]", "razon": "RUEDA SISTEMAS, S.L.", "nif": "B23565849", "domicilio": "AVDA. DE EUROPA, 2 BAJO – 23680 ALCALÁ LA REAL (Jaén)", "email": "info@insytec.es", "telefono": "953 584 344", "incidencias": "694 498 620", "tel_castillo": "681 671 156", "dir_castillo": "C/Veracruz 32", "tel_fuensanta": "953 059 797", "dir_fuensanta": "C/Real 32", "dir_almedinilla": "C/Cerrillo 17", "dir_alcala": "Avda. Europa 2"};
 const TEMAS = [['normal','Normal','#090833','◼'],['navidad','Navidad','#b91c1c','🎄'],['invierno','Invierno','#1e40af','❄'],['verano','Verano','#0369a1','☀'],['otono','Otoño','#b45309','🍂'],['primavera','Primavera','#15803d','🌸'],['halloween','Halloween','#6d28d9','🎃'],['valentin','San Valentín','#be185d','❤'],['blackfriday','Black Friday','#111111','🏷'],['feria','Feria','#c2410c','💃']];
-const MENUS = [['inicio','M3 11l9-8 9 8v10h-6v-6H9v6H3z','Inicio'],['aspecto','M12 3a9 9 0 100 18c2 0 1-3 3-3h3a3 3 0 003-3c0-7-4-12-9-12zM7 11h.01M11 7h.01M16 8h.01','Aspecto'],['aviso','M3 10v4h4l9 5V5l-9 5zM19 9v6','Aviso'],['promos','M12 3l3 6 6 1-4.5 4.5 1 6.5-5.500-3-5.500 3 1-6.500L3 10l6-1z','Promos'],['tarifas','M4 6h16v12H4zM4 10h16M8 14h4','Tarifas'],['datos','M4 21V4h10v17M14 9h6v12M7 8h4M7 12h4M7 16h4','Mis datos']];
+const MENUS = [['inicio','M3 11l9-8 9 8v10h-6v-6H9v6H3z','Inicio'],['aspecto','M12 3a9 9 0 100 18c2 0 1-3 3-3h3a3 3 0 003-3c0-7-4-12-9-12zM7 11h.01M11 7h.01M16 8h.01','Aspecto'],['aviso','M3 10v4h4l9 5V5l-9 5zM19 9v6','Aviso'],['promos','M12 3l3 6 6 1-4.5 4.5 1 6.5-5.500-3-5.500 3 1-6.500L3 10l6-1z','Promos'],['tarifas','M4 6h16v12H4zM4 10h16M8 14h4','Tarifas'],['datos','M4 21V4h10v17M14 9h6v12M7 8h4M7 12h4M7 16h4','Mis datos'],['opiniones','M4 4h16v12H9l-5 4z','Opiniones'],['faq','M12 21a9 9 0 100-18 9 9 0 000 18zM9.500 9a2.500 2.500 0 115 0c0 2-2.500 2-2.500 4M12 17h.01','Preguntas']];
 let D, clave, seccion = 'inicio', cat, sucio = false;
 
 function el(tag, props, padre) { const e = Object.assign(document.createElement(tag), props); padre.appendChild(e); return e; }
@@ -69,8 +70,39 @@ function borrar(p, texto, fn) {
 }
 
 const VISTAS = {
+  opiniones(v) {
+    D.opiniones ||= [];
+    el('p', { textContent: 'Publica solo opiniones reales y con permiso del cliente.' }, v);
+    D.opiniones.forEach((o, n) => {
+      const c = el('div', { className: 'caja' }, v);
+      campo(c, 'Nombre del cliente', o, 'nombre');
+      campo(c, 'Pueblo', o, 'pueblo');
+      campo(c, 'Opinión', o, 'texto');
+      const s = el('select', {}, el('label', { textContent: 'Estrellas' }, c));
+      [5, 4, 3, 2, 1].forEach((x) => s.add(new Option('★'.repeat(x), x)));
+      s.value = o.estrellas || 5; s.onchange = () => { o.estrellas = +s.value; cambio(); };
+      borrar(c, 'Eliminar opinión', () => D.opiniones.splice(n, 1));
+    });
+    boton(v, '＋ Añadir opinión', 'ancho', () => { D.opiniones.push({ nombre: '', pueblo: '', texto: '', estrellas: 5 }); cambio(); pintar(); });
+  },
+  faq(v) {
+    if (!D.faq?.length) D.faq = structuredClone(FAQ);
+    D.faq.forEach((x, n) => {
+      const c = el('div', { className: 'caja' }, v);
+      campo(c, 'Pregunta', x, 'question');
+      const t = el('textarea', { rows: 4, value: x.answer }, el('label', { textContent: 'Respuesta' }, c));
+      t.oninput = () => { x.answer = t.value; cambio(); };
+      if (D.faq.length > 1) borrar(c, 'Eliminar pregunta', () => D.faq.splice(n, 1));
+    });
+    boton(v, '＋ Añadir pregunta', 'ancho', () => { D.faq.push({ question: '', answer: '' }); cambio(); pintar(); });
+  },
   datos(v) {
     D.empresa = { ...EMPRESA, ...D.empresa };
+    const w = el('div', { className: 'caja' }, v);
+    el('h3', { textContent: 'WhatsApp y horario' }, w);
+    campo(w, 'Número del botón de WhatsApp (vacío = sin botón)', D, 'whatsapp');
+    const h = el('textarea', { rows: 3, value: D.horario || '', placeholder: 'Escribe aquí vuestro horario de tienda' }, el('label', { textContent: 'Horario de las tiendas' }, w));
+    h.oninput = () => { D.horario = h.value; cambio(); };
     [['Empresa', [['razon', 'Razón social'], ['nif', 'NIF'], ['domicilio', 'Domicilio social'], ['email', 'Correo'], ['registro', 'Datos registrales (tomo, folio, hoja)']]],
      ['Teléfonos generales', [['telefono', 'Comercial (Alcalá y Almedinilla)'], ['incidencias', 'Incidencias']]],
      ['Tiendas', [['dir_alcala', 'Alcalá la Real: dirección'], ['dir_castillo', 'Castillo de Locubín: dirección'], ['tel_castillo', 'Castillo de Locubín: teléfono'], ['dir_almedinilla', 'Almedinilla: dirección'], ['dir_fuensanta', 'Fuensanta de Martos: dirección'], ['tel_fuensanta', 'Fuensanta de Martos: teléfono']]]
