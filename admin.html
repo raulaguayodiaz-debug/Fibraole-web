@@ -168,7 +168,10 @@ async function api(ruta, body, aviso) {
     return r.ok;
   } catch (e) { $(aviso).textContent = 'No se pudo conectar. Inténtalo de nuevo.'; return false; }
 }
-$('salir').onclick = () => location.assign('/');
+$('salir').onclick = () => location.replace('/');
+// al abandonar la página se borra la sesión; al volver con "atrás" se pide la clave
+addEventListener('pagehide', () => { clave = D = undefined; sucio = false; $('vista').innerHTML = ''; $('entrar').reset(); $('panel').hidden = true; $('login').hidden = false; });
+addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 $('entrar').onsubmit = async (e) => {
   e.preventDefault(); clave = $('clave').value;
   if (!await api('entrar', undefined, 'msg')) return;
