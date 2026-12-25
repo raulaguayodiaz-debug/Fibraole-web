@@ -37,6 +37,8 @@ header{display:block;padding:12px 10px 8px;background:#fff;color:var(--n);border
 .cab{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:640px;margin:auto}#salir{background:var(--n);color:#fff}
 nav{grid-template-columns:repeat(6,1fr);max-width:640px;margin:10px auto 0;gap:2px}nav button{font-size:11px;white-space:nowrap}
 main{padding-bottom:120px}#login .logo{font-size:58px}#login .logo svg{width:80px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 4px;text-align:right;border-bottom:1px solid var(--l)}td:first-child,th:first-child{text-align:left}
+.barras{display:flex;align-items:flex-end;gap:3px}.barras div{flex:1;display:flex;flex-direction:column;align-items:center}.barras i{width:100%;min-height:2px;background:var(--a);border-radius:3px 3px 0 0}.barras small{font-size:10px}
 </style></head><body>
 <div id="login"><span class="logo">fibraolé<svg viewBox="0 0 44 12" fill="none" aria-hidden="true"><path d="M3 2.5C12.5 9.5 31.5 9.5 41 2.5" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" /></svg></span><p>Panel de administración</p>
 <form id="entrar"><label>Clave<input type="password" id="clave" required autocomplete="current-password"></label><button class="prim ancho">Entrar</button></form><p id="msg" role="status"></p></div>
@@ -98,6 +100,7 @@ const VISTAS = {
       const b = boton(v, '', 'fila', () => { seccion = id; pintar(); });
       el('small', { textContent: texto }, b); el('b', { textContent: valor }, b);
     });
+    estadisticas(el('div', { className: 'caja' }, v));
   },
   aspecto(v) {
     const g = el('div', { className: 'temas' }, v);
@@ -148,6 +151,38 @@ const VISTAS = {
   }
 };
 
+async function estadisticas(c) {
+  el('h3', { textContent: 'Estadísticas' }, c);
+  const nota = el('p', { textContent: 'Cargando…' }, c);
+  try {
+    const r = await fetch(API + '/api/estadisticas', { method: 'POST', headers: { 'x-clave': encodeURIComponent(clave) } });
+    const j = await r.json();
+    if (!j.filas) { nota.textContent = j.error || 'Falta actualizar el código del Worker.'; return; }
+    nota.remove();
+    const suma = (tipo, dias) => j.filas.filter((f) => f.tipo === tipo && dias.includes(f.dia)).reduce((t, f) => t + f.n, 0);
+    const periodos = [j.dias.slice(-1), j.dias.slice(-7), j.dias];
+    const t = el('table', {}, c);
+    const fila = (celdas, tag) => { const tr = el('tr', {}, t); celdas.forEach((x) => el(tag, { textContent: x }, tr)); };
+    fila(['', 'Hoy', '7 días', '30 días'], 'th');
+    [['visita', 'Visitas'], ['telefono', 'Clics en teléfono'], ['whatsapp', 'WhatsApp'], ['solicitud', '«Te llamamos»']].forEach(([id, nombre]) => fila([nombre, ...periodos.map((d) => suma(id, d))], 'td'));
+    if (j.meses) {
+      el('h3', { textContent: 'Por meses y total' }, c);
+      el('p', { textContent: j.desde ? 'Contando desde el ' + j.desde.split('-').reverse().join('/') : 'Aún no hay datos.' }, c);
+      const m = el('table', {}, c);
+      const linea = (celdas, tag) => { const tr = el('tr', {}, m); celdas.forEach((x) => el(tag, { textContent: x }, tr)); };
+      const tipos = ['visita', 'telefono', 'whatsapp', 'solicitud'];
+      const total = (lista, tipo) => lista.filter((f) => f.tipo === tipo).reduce((t, f) => t + f.n, 0);
+      linea(['Mes', 'Visitas', 'Teléf.', 'WhatsApp', 'Llamar'], 'th');
+      [...new Set(j.meses.map((f) => f.mes))].forEach((mes) => linea([new Date(mes + '-15').toLocaleDateString('es-ES', { month: 'short', year: '2-digit' }), ...tipos.map((t) => total(j.meses.filter((f) => f.mes === mes), t))], 'td'));
+      linea(['Total', ...tipos.map((t) => total(j.meses, t))], 'th');
+    }
+    el('p', { textContent: 'Visitas de los últimos 14 días' }, c);
+    const g = el('div', { className: 'barras' }, c);
+    const valores = j.dias.slice(-14).map((d) => [d, suma('visita', [d])]);
+    const max = Math.max(1, ...valores.map((x) => x[1]));
+    valores.forEach(([d, n]) => { const col = el('div', {}, g); el('small', { textContent: n }, col); el('i', {}, col).style.height = (n / max * 80) + 'px'; el('small', { textContent: d.slice(8) }, col); });
+  } catch (e) { nota.textContent = 'No se pudieron cargar las estadísticas.'; }
+}
 function pintar() {
   const v = $('vista'); v.innerHTML = '';
   el('h2', { textContent: MENUS.find((m) => m[0] === seccion)[2] }, v);

@@ -2827,5 +2827,17 @@
       });
     })();
   </script>
+<script>
+  (function () {
+    const enviar = (tipo) => navigator.sendBeacon && navigator.sendBeacon('https://fibraole-api-672f.raulaguayodiaz.workers.dev/api/visita', tipo);
+    enviar('visita');
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest('a[href^="tel:"], a[href*="wa.me"], a[href*="whatsapp"], [data-open-modal="llamada"]');
+      if (!el) return;
+      const h = el.getAttribute('href') || '';
+      enviar(h.startsWith('tel:') ? 'telefono' : h.includes('wa') ? 'whatsapp' : 'solicitud');
+    }, true);
+  })();
+</script>
 </body>
 </html>
