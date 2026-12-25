@@ -361,6 +361,8 @@
       }
     }
       #insignia[hidden] { display: none !important; }
+      .goog-te-banner-frame, .skiptranslate iframe, #google_translate_element { display: none !important; }
+    body { top: 0 !important; }
   </style>
 </head>
 <body class="bg-[#f4f5f7] text-[#090833] antialiased selection:bg-oliva-200 selection:text-oliva-900">
@@ -369,6 +371,9 @@
   <!-- 1. CABECERA PRINCIPAL CON BOTÓN HAMBURGUESA, MENÚS Y BOTÓN LLAMADA    -->
   <!-- ===================================================================== -->
   <header id="top" class="sticky top-0 z-50 w-full bg-[#f4f5f7]/95 backdrop-blur-md border-b border-piedra-200">
+    <div id="idiomas" class="notranslate" translate="no" style="display:flex;justify-content:flex-end;align-items:center;gap:2px;padding:3px 12px;background:#090833;color:#fff">
+      <button type="button" data-idioma="es" aria-label="Español" style="padding:5px 8px"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><path fill="#c60b1e" d="M0 0h26v18H0z"/><path fill="#ffc400" d="M0 4.5h26v9H0z"/></svg></button><span>/</span><button type="button" data-idioma="en" aria-label="English" style="padding:5px 8px"><svg width="26" height="18" viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true"><path fill="#012169" d="M0 0h60v30H0z"/><path stroke="#fff" stroke-width="6" d="M0 0l60 30M60 0L0 30"/><path stroke="#c8102e" stroke-width="3" d="M0 0l60 30M60 0L0 30"/><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/><path stroke="#c8102e" stroke-width="6" d="M30 0v30M0 15h60"/></svg></button>
+    </div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between gap-2 h-16 sm:h-20">
 
@@ -2723,6 +2728,32 @@
       const h = el.getAttribute('href') || '';
       enviar(h.startsWith('tel:') ? 'telefono' : h.includes('wa') ? 'whatsapp' : 'solicitud');
     }, true);
+  })();
+</script>
+<div id="google_translate_element"></div>
+<script>
+  // Inglés con el traductor de Google: solo se carga si el visitante lo pide
+  (function () {
+    const ingles = document.cookie.includes('googtrans=/es/en');
+    const marcar = () => document.querySelectorAll('[data-idioma]').forEach((b) => {
+      const activo = (b.dataset.idioma === 'en') === ingles;
+      b.style.opacity = activo ? 1 : 0.5;
+      b.setAttribute('aria-pressed', activo);
+    });
+    marcar();
+    document.getElementById('idiomas').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-idioma]');
+      if (!b || (b.dataset.idioma === 'en') === ingles) return;
+      const valor = b.dataset.idioma === 'en' ? 'googtrans=/es/en' : 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+      const raiz = location.hostname.split('.').slice(-2).join('.');
+      ['', '; domain=' + location.hostname, '; domain=.' + raiz].forEach((d) => { document.cookie = valor + '; path=/' + d; });
+      location.reload();
+    });
+    if (!ingles) return;
+    window.iniciarTraductor = () => new google.translate.TranslateElement({ pageLanguage: 'es', includedLanguages: 'en', autoDisplay: false }, 'google_translate_element');
+    const sc = document.createElement('script');
+    sc.src = 'https://translate.google.com/translate_a/element.js?cb=iniciarTraductor';
+    document.body.appendChild(sc);
   })();
 </script>
 </body>
