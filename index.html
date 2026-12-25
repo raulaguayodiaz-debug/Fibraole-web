@@ -2109,8 +2109,10 @@
 
         stack.innerHTML = slides.map(({ plan, tag, imagen, solo }, i) => {
           if (solo) return `
-            <div class="promo-slide ${i === 0 ? 'is-active' : ''}" aria-hidden="${i !== 0}" style="padding:12px 12px 56px">
-              <img src="${escapeHtml(imagen)}" alt="${escapeHtml(tag || 'Promoción')}" data-open-modal="llamada" style="display:block;width:100%;max-height:420px;object-fit:contain;border-radius:14px;cursor:pointer">
+            <div class="promo-slide ${i === 0 ? 'is-active' : ''}" aria-hidden="${i !== 0}" data-open-modal="llamada" style="position:relative;overflow:hidden;cursor:pointer;min-height:clamp(280px,50vw,420px)">
+              <img src="${escapeHtml(imagen)}" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.7);transform:scale(1.15)">
+              <img src="${escapeHtml(imagen)}" alt="${escapeHtml(tag || 'Promoción')}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"
+                onload="const r=(this.naturalWidth/this.naturalHeight)/(this.clientWidth/this.clientHeight); if(r>0.8&&r<1.25) this.style.objectFit='cover'">
             </div>`;
           const feats = (plan.features || []).slice(0, 2);
           return `
