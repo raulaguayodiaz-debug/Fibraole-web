@@ -72,6 +72,7 @@ function borrar(p, texto, fn) {
 const VISTAS = {
   opiniones(v) {
     D.opiniones ||= [];
+    pendientes(el('div', {}, v));
     el('p', { textContent: 'Publica solo opiniones reales y con permiso del cliente.' }, v);
     D.opiniones.forEach((o, n) => {
       const c = el('div', { className: 'caja' }, v);
@@ -240,6 +241,29 @@ async function subir(archivo, promo) {
     promo.imagen = j.url; cambio(); pintar();
     $('msg2').textContent = 'Imagen subida. Pulsa «Guardar cambios».';
   } catch (e) { $('msg2').textContent = 'No se pudo subir la imagen. ' + e.message; }
+}
+async function pendientes(c) {
+  const pedir = (ruta, body) => fetch(API + '/api/' + ruta, { method: 'POST', headers: { 'x-clave': encodeURIComponent(clave) }, body });
+  try {
+    const j = await (await pedir('pendientes')).json();
+    if (!j.lista) { el('p', { textContent: j.error || 'Falta actualizar el código del Worker.' }, c); return; }
+    el('h3', { textContent: 'Pendientes de aprobar: ' + j.lista.length }, c);
+    j.lista.forEach(({ id, ...o }) => {
+      const k = el('div', { className: 'caja' }, c);
+      el('b', { textContent: '★'.repeat(o.estrellas) + ' ' + o.nombre + (o.pueblo ? ' · ' + o.pueblo : '') }, k);
+      el('p', { textContent: o.texto }, k);
+      boton(k, 'Aprobar y publicar', 'prim ancho', async () => {
+        D.opiniones.push(o);
+        if (await api('guardar', JSON.stringify(D), 'msg2')) { await pedir('resolver', id); sucio = false; $('msg2').textContent = 'Opinión publicada.'; } else D.opiniones.pop();
+        pintar();
+      });
+      const x = boton(k, 'Rechazar', 'peligro ancho', async () => {
+        if (!x.dataset.ok) { x.dataset.ok = 1; x.textContent = 'Toca otra vez para borrarla'; return; }
+        await pedir('resolver', id); pintar();
+      });
+    });
+    el('h3', { textContent: 'Publicadas' }, c);
+  } catch (e) { el('p', { textContent: 'No se pudieron cargar las opiniones pendientes.' }, c); }
 }
 function pintar() {
   const v = $('vista'); v.innerHTML = '';

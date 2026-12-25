@@ -1759,6 +1759,43 @@
         new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach(recorrer))).observe(document.body, { childList: true, subtree: true });
       }
 
+      function formularioOpinion(caja) {
+        const campo = 'display:block;width:100%;margin:4px 0 10px;padding:11px;border:1px solid #c2c6d1;border-radius:10px;font-size:16px;background:#fff';
+        const boton = 'padding:12px 18px;border-radius:12px;background:#090833;color:#fff;font-weight:700;font-size:14px';
+        const d = document.createElement('div');
+        d.innerHTML = `<button type="button" style="${boton};margin-top:6px">★ Deja tu opinión</button>
+          <form hidden style="background:#fff;border:1px solid #dcdfe6;border-radius:16px;padding:16px;margin-top:10px">
+            <div role="radiogroup" aria-label="Valoración" style="display:flex;gap:4px">${[1, 2, 3, 4, 5].map((n) => `<button type="button" role="radio" aria-checked="false" aria-label="${n} estrellas" data-n="${n}" style="font-size:34px;color:#f59e0b;line-height:1;padding:2px 4px">☆</button>`).join('')}</div>
+            <input name="nombre" required maxlength="60" placeholder="Tu nombre" aria-label="Tu nombre" style="${campo}">
+            <input name="pueblo" maxlength="60" placeholder="Tu pueblo (opcional)" aria-label="Tu pueblo" style="${campo}">
+            <textarea name="texto" required minlength="5" maxlength="600" rows="4" placeholder="Cuéntanos tu experiencia" aria-label="Tu opinión" style="${campo}"></textarea>
+            <label style="display:flex;gap:8px;font-size:12px;margin-bottom:10px"><input type="checkbox" required> Acepto que mi nombre, pueblo y opinión se publiquen en esta web, según la Política de Privacidad.</label>
+            <button style="${boton}">Enviar opinión</button>
+            <p role="status" style="font-size:13px;margin-top:8px"></p>
+          </form>`;
+        const [abrir, form] = d.children;
+        const aviso = form.querySelector('[role=status]');
+        let estrellas = 0;
+        abrir.onclick = () => { form.hidden = !form.hidden; };
+        form.querySelectorAll('[data-n]').forEach((b) => b.onclick = () => {
+          estrellas = +b.dataset.n;
+          form.querySelectorAll('[data-n]').forEach((x) => { x.textContent = +x.dataset.n <= estrellas ? '★' : '☆'; x.setAttribute('aria-checked', +x.dataset.n === estrellas); });
+        });
+        form.onsubmit = async (e) => {
+          e.preventDefault();
+          if (!estrellas) { aviso.textContent = 'Marca de una a cinco estrellas.'; return; }
+          const enviar = form.querySelector('button:not([type])');
+          enviar.disabled = true; aviso.textContent = 'Enviando…';
+          try {
+            const r = await fetch('https://fibraole-api-672f.raulaguayodiaz.workers.dev/api/opinion', { method: 'POST', body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), estrellas }) });
+            const j = await r.json();
+            if (!j.ok) throw new Error(j.error);
+            form.innerHTML = '<p style="font-size:14px;font-weight:700">¡Gracias! Publicaremos tu opinión cuando la revisemos.</p>';
+          } catch (err) { enviar.disabled = false; aviso.textContent = 'No se pudo enviar. Inténtalo más tarde.'; }
+        };
+        caja.appendChild(d);
+      }
+
       function aplicarExtras(d) {
         const esc = (t) => String(t || '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
         if (d.faq && d.faq.length) {
@@ -1773,7 +1810,7 @@
           t.appendChild(p);
         });
         const opiniones = (d.opiniones || []).filter((o) => o.texto && o.nombre);
-        if (opiniones.length && tiendas[0]) {
+        if (tiendas[0]) {
           const s = document.createElement('div');
           s.style.cssText = 'margin-top:24px';
           s.innerHTML = '<h2 style="font-size:18px;font-weight:900;color:#090833;margin-bottom:10px">Opiniones de clientes</h2>'
@@ -1785,6 +1822,7 @@
                 <blockquote style="margin:8px 0;font-size:14px;line-height:1.5">${esc(o.texto)}</blockquote>
                 <figcaption style="font-size:12px;font-weight:700">${esc(o.nombre)}${o.pueblo ? ' · ' + esc(o.pueblo) : ''}</figcaption></figure>`;
             }).join('') + '</div>';
+          formularioOpinion(s);
           tiendas[0].before(s);
         }
         let num = String(d.whatsapp || '').replace(/\D/g, '');
