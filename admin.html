@@ -126,6 +126,15 @@ const VISTAS = {
       todas.forEach((p) => s.add(new Option(p.name + ' · ' + p.price, p.id)));
       s.value = x.id; s.onchange = () => { x.id = s.value; cambio(); };
       campo(c, 'Etiqueta', x, 'tag');
+      if (x.imagen) el('img', { src: x.imagen, alt: '' }, c).style.cssText = 'display:block;max-width:100%;border-radius:10px;margin-bottom:12px';
+      const f = el('input', { type: 'file', accept: 'image/*' }, el('label', { textContent: x.imagen ? 'Cambiar imagen' : 'Subir imagen' }, c));
+      f.onchange = () => subir(f.files[0], x);
+      if (x.imagen) {
+        const m = el('select', {}, el('label', { textContent: 'Cómo se muestra' }, c));
+        m.add(new Option('Imagen junto al texto de la tarifa', '')); m.add(new Option('Solo la imagen', '1'));
+        m.value = x.solo ? '1' : ''; m.onchange = () => { x.solo = !!m.value; cambio(); };
+        boton(c, 'Quitar imagen', 'ancho', () => { delete x.imagen; delete x.solo; cambio(); pintar(); });
+      }
       borrar(c, 'Quitar promoción', () => D.destacadas.splice(n, 1));
     });
     boton(v, '＋ Añadir promoción', 'ancho', () => { D.destacadas.push({ id: todas[0].id, tag: 'Oferta' }); cambio(); pintar(); });
@@ -182,6 +191,23 @@ async function estadisticas(c) {
     const max = Math.max(1, ...valores.map((x) => x[1]));
     valores.forEach(([d, n]) => { const col = el('div', {}, g); el('small', { textContent: n }, col); el('i', {}, col).style.height = (n / max * 80) + 'px'; el('small', { textContent: d.slice(8) }, col); });
   } catch (e) { nota.textContent = 'No se pudieron cargar las estadísticas.'; }
+}
+async function subir(archivo, promo) {
+  if (!archivo) return;
+  $('msg2').textContent = 'Subiendo imagen…';
+  try {
+    const img = await createImageBitmap(archivo);
+    const escala = Math.min(1, 1200 / Math.max(img.width, img.height));
+    const lienzo = Object.assign(document.createElement('canvas'), { width: img.width * escala, height: img.height * escala });
+    const g = lienzo.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, lienzo.width, lienzo.height);
+    g.drawImage(img, 0, 0, lienzo.width, lienzo.height);
+    const r = await fetch(API + '/api/imagen', { method: 'POST', headers: { 'x-clave': encodeURIComponent(clave) }, body: lienzo.toDataURL('image/jpeg', 0.82) });
+    const j = await r.json();
+    if (!j.url) throw new Error(j.error || 'Falta actualizar el código del Worker.');
+    promo.imagen = j.url; cambio(); pintar();
+    $('msg2').textContent = 'Imagen subida. Pulsa «Guardar cambios».';
+  } catch (e) { $('msg2').textContent = 'No se pudo subir la imagen. ' + e.message; }
 }
 function pintar() {
   const v = $('vista'); v.innerHTML = '';
