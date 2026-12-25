@@ -1770,13 +1770,30 @@
             <input name="pueblo" maxlength="60" placeholder="Tu pueblo (opcional)" aria-label="Tu pueblo" style="${campo}">
             <textarea name="texto" required minlength="5" maxlength="600" rows="4" placeholder="Cuéntanos tu experiencia" aria-label="Tu opinión" style="${campo}"></textarea>
             <label style="display:flex;gap:8px;font-size:12px;margin-bottom:10px"><input type="checkbox" required> Acepto que mi nombre, pueblo y opinión se publiquen en esta web, según la Política de Privacidad.</label>
+            <div data-captcha style="margin-bottom:10px"></div>
             <button style="${boton}">Enviar opinión</button>
             <p role="status" style="font-size:13px;margin-top:8px"></p>
           </form>`;
         const [abrir, form] = d.children;
         const aviso = form.querySelector('[role=status]');
         let estrellas = 0;
-        abrir.onclick = () => { form.hidden = !form.hidden; };
+        let token = '', widget = null, necesario = false, cargado = false;
+        const api = 'https://fibraole-api-672f.raulaguayodiaz.workers.dev';
+        async function captcha() {
+          if (cargado) return;
+          cargado = true;
+          try {
+            const { site } = await (await fetch(api + '/api/captcha')).json();
+            if (!site) return;
+            necesario = true;
+            window.pintarCaptcha = () => { widget = turnstile.render(form.querySelector('[data-captcha]'), { sitekey: site, size: 'flexible', callback: (t) => { token = t; }, 'expired-callback': () => { token = ''; } }); };
+            const sc = document.createElement('script');
+            sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=pintarCaptcha';
+            sc.onerror = () => { cargado = false; };
+            document.head.appendChild(sc);
+          } catch (e) { cargado = false; }
+        }
+        abrir.onclick = () => { form.hidden = !form.hidden; if (!form.hidden) captcha(); };
         form.querySelectorAll('[data-n]').forEach((b) => b.onclick = () => {
           estrellas = +b.dataset.n;
           form.querySelectorAll('[data-n]').forEach((x) => { x.textContent = +x.dataset.n <= estrellas ? '★' : '☆'; x.setAttribute('aria-checked', +x.dataset.n === estrellas); });
@@ -1784,14 +1801,18 @@
         form.onsubmit = async (e) => {
           e.preventDefault();
           if (!estrellas) { aviso.textContent = 'Marca de una a cinco estrellas.'; return; }
+          if (necesario && !token) { aviso.textContent = 'Completa la verificación de que eres humano.'; return; }
           const enviar = form.querySelector('button:not([type])');
           enviar.disabled = true; aviso.textContent = 'Enviando…';
           try {
-            const r = await fetch('https://fibraole-api-672f.raulaguayodiaz.workers.dev/api/opinion', { method: 'POST', body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), estrellas }) });
+            const r = await fetch('https://fibraole-api-672f.raulaguayodiaz.workers.dev/api/opinion', { method: 'POST', body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), estrellas, captcha: token }) });
             const j = await r.json();
             if (!j.ok) throw new Error(j.error);
             form.innerHTML = '<p style="font-size:14px;font-weight:700">¡Gracias! Publicaremos tu opinión cuando la revisemos.</p>';
-          } catch (err) { enviar.disabled = false; aviso.textContent = 'No se pudo enviar. Inténtalo más tarde.'; }
+          } catch (err) {
+            enviar.disabled = false; aviso.textContent = err.message || 'No se pudo enviar. Inténtalo más tarde.';
+            token = ''; if (widget !== null) turnstile.reset(widget);
+          }
         };
         caja.appendChild(d);
       }
