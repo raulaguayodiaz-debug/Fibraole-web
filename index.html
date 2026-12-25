@@ -361,6 +361,8 @@
       }
     }
       #insignia[hidden] { display: none !important; }
+      .promo-stack { position: relative; }
+    .promo-slide:not(.is-active) { position: absolute; top: 0; left: 0; right: 0; max-height: 100%; overflow: hidden; }
   </style>
 </head>
 <body class="bg-[#f4f5f7] text-[#090833] antialiased selection:bg-oliva-200 selection:text-oliva-900">
@@ -2109,7 +2111,7 @@
 
         stack.innerHTML = slides.map(({ plan, tag, imagen, solo }, i) => {
           if (solo) return `
-            <div class="promo-slide ${i === 0 ? 'is-active' : ''}" aria-hidden="${i !== 0}" data-open-modal="llamada" style="display:flex;flex-direction:column;justify-content:center;padding:0 0 56px;cursor:pointer">
+            <div class="promo-slide ${i === 0 ? 'is-active' : ''}" aria-hidden="${i !== 0}" data-open-modal="llamada" style="display:flex;flex-direction:column;justify-content:flex-start;padding:0 0 56px;cursor:pointer">
               <img src="${escapeHtml(imagen)}" alt="${escapeHtml(tag || 'Promoción')}" style="display:block;width:100%;height:auto;max-height:540px;object-fit:contain">
             </div>`;
           const feats = (plan.features || []).slice(0, 2);
